@@ -1,84 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>김민정 · 2027 포트폴리오</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="css/style.css" />
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>김민정 · 2027 포트폴리오</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ===== 상단 내비게이션 ===== -->
+    <header class="nav">
+      <a href="#" class="nav__pill nav__pill--gray">김민정</a>
+      <a href="#" class="nav__pill nav__pill--blue">2027 포트폴리오</a>
+    </header>
 
-  <!-- ===== 상단 내비게이션 ===== -->
-  <header class="nav">
-    <a href="#" class="nav__pill nav__pill--gray">김민정</a>
-    <a href="#" class="nav__pill nav__pill--blue">2027 포트폴리오</a>
-  </header>
+    <!-- ===== 히어로 (스크롤하면 단계별로 연출) =====
+         1) "안녕하세요…" → 2) "다양한 조각을…" 로 교체 → 3) 배경·검색창·문구 퇴장 → ABOUT ME -->
+    <section class="hero" id="hero">
+      <div class="hero__sticky">
+        <div class="hero__bg" id="heroBg" aria-hidden="true">
+          <span class="blob blob--1"></span>
+          <span class="blob blob--2"></span>
+          <span class="blob blob--3"></span>
+          <span class="blob blob--4"></span>
+          <span class="blob blob--5"></span>
+          <span class="blob blob--6"></span>
+        </div>
 
-  <!-- ===== 히어로 ===== -->
-  <section class="hero">
-    <div class="hero__bg" aria-hidden="true">
-      <span class="blob blob--1"></span>
-      <span class="blob blob--2"></span>
-      <span class="blob blob--3"></span>
-      <span class="blob blob--4"></span>
-      <span class="blob blob--5"></span>
-      <span class="blob blob--6"></span>
-    </div>
+        <div class="hero__inner">
+          <div class="hero__headline" id="heroHeadline">
+            <h1 class="hero__title" id="heroTitle">
+              안녕하세요<span class="dot">.</span><br />
+              디자이너를 찾으시나요<span class="dot">?</span>
+            </h1>
+            <p class="hero__sub" id="heroSub">
+              다양한 조각을 연결해 새로운 가능성을 만드는<br />
+              디자이너 김민정입니다
+            </p>
+          </div>
 
-    <div class="hero__inner">
-      <h1 class="hero__title">
-        안녕하세요<span class="dot">.</span><br />
-        디자이너를 찾으시나요<span class="dot">?</span>
-      </h1>
-
-      <form class="search" onsubmit="return false;">
-        <span class="search__icon search__icon--plus" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
-        </span>
-        <input
-          class="search__input"
-          type="text"
-          placeholder="디자인과 기획 마케팅 개발 모두 가능한 인재를 찾아줘"
-          aria-label="검색"
-          autocomplete="off"
-        />
-        <span class="search__icon search__icon--mic" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
-        </span>
-      </form>
-
-      <p class="hero__sub">
-        다양한 조각을 연결해 새로운 가능성을 만드는<br />
-        디자이너 김민정입니다
-      </p>
-    </div>
-  </section>
-
-  <!-- ===== ABOUT ME (가로 스크롤 갤러리) ===== -->
-  <section class="about" id="about">
-    <div class="about__sticky">
-      <div class="about__head">
-        <p class="about__eyebrow">Kim Minjeong</p>
-        <h2 class="about__title">ABOUT ME</h2>
-        <button type="button" class="about__skip" id="aboutSkip">Skip</button>
+          <form class="search" id="heroSearch" onsubmit="return false;">
+            <span class="search__icon search__icon--plus" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  d="M12 4v16M4 12h16"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+              </svg>
+            </span>
+            <input
+              class="search__input"
+              type="text"
+              placeholder="디자인과 기획 마케팅 개발 모두 가능한 인재를 찾아줘"
+              aria-label="검색"
+              autocomplete="off"
+            />
+            <span class="search__icon search__icon--mic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <rect
+                  x="9"
+                  y="3"
+                  width="6"
+                  height="11"
+                  rx="3"
+                  fill="currentColor"
+                />
+                <path
+                  d="M6 11a6 6 0 0 0 12 0M12 17v4"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+              </svg>
+            </span>
+          </form>
+        </div>
       </div>
+    </section>
 
-      <div class="about__stage">
-        <div class="about__track" id="aboutTrack"></div>
+    <!-- ===== ABOUT ME (가로 스크롤 갤러리) ===== -->
+    <section class="about" id="about">
+      <div class="about__sticky">
+        <div class="about__head">
+          <p class="about__eyebrow">Kim Minjeong</p>
+          <h2 class="about__title">The Journey of Minjeong Kim</h2>
+          <button type="button" class="about__skip" id="aboutSkip">Skip</button>
+        </div>
+
+        <div class="about__stage">
+          <div class="about__track" id="aboutTrack"></div>
+        </div>
+
+        <div class="about__caption" id="aboutCaption">
+          <p class="about__year" id="aboutYear"></p>
+          <p class="about__text" id="aboutText"></p>
+        </div>
       </div>
+    </section>
 
-      <div class="about__caption" id="aboutCaption">
-        <p class="about__year" id="aboutYear"></p>
-        <p class="about__text" id="aboutText"></p>
-      </div>
-    </div>
-  </section>
+    <!-- 다음 섹션은 여기 아래에 추가 -->
+    <div id="after-about"></div>
 
-  <!-- 다음 섹션은 여기 아래에 추가 -->
-  <div id="after-about"></div>
-
-  <script src="js/about-data.js"></script>
-  <script src="js/main.js"></script>
-</body>
+    <script src="js/hero.js"></script>
+    <script src="js/about-data.js"></script>
+    <script src="js/main.js"></script>
+  </body>
 </html>

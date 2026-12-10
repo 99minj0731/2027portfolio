@@ -22,13 +22,10 @@
   const SMOOTH = 0.12;            // 0~1, 작을수록 부드럽고 느리게 따라옴
   const DEFAULT_RATIO = 4 / 3;    // 사진 로딩 전 기본 가로세로비
 
-  /* ---------- 휘어짐 효과 ---------- */
+  /* ---------- 슬라이드 모양 ---------- */
   const PHOTO_HEIGHT = 0.3;       // 가운데 사진 높이 (화면 폭 배수, 최대 화면 높이의 90%)
   const CENTER_MAX_W = 0.34;      // 가운데 사진 최대 폭 (화면 폭 배수)
-  const SIDE_SCALE = 0.72;        // 옆 사진 폭 (가운데 사진 대비)
-  const CYLINDER_RADIUS = 0.85;   // 옆으로 갈수록 좁아지는 정도 — 작을수록 많이 좁아짐 (화면 폭 배수)
-  const TOP_LIFT = 0.13;          // 화면 끝에서 윗선이 올라가는 정도 (사진 높이 배수)
-  const BOTTOM_LIFT = 0.44;       // 화면 끝에서 아랫선이 올라가는 정도 (사진 높이 배수) — 클수록 아래가 더 둥금
+  const SIDE_SCALE = 0.72;        // 옆 사진 크기 (가운데 사진 대비)
   const EDGE_OPACITY = 0.15;      // 0~1, 화면 끝에서의 불투명도 (작을수록 흐림)
   const FADE_FLAT = 0.1;          // 0~1, 가운데에서 투명도 없이 유지되는 구간
 
@@ -83,83 +80,53 @@
 
   const ease = (t) => t * t * (3 - 2 * t);
 
-  /* 화면 가로 위치 x(px)에서 윗선/아랫선의 y(px)
-     가운데(d=0)가 가장 낮고, 화면 끝(d=1)으로 갈수록 올라가는 U자 곡선 */
-  function edgeY(x, topY) {
-    const d = (x - stageW / 2) / (stageW / 2);
-    const c = d * d;
-    return [topY - largeH * TOP_LIFT * c, topY + largeH - largeH * BOTTOM_LIFT * c];
-  }
-
   function layout(a) {
-    // 1) 휘기 전, 평평한 띠 위에서의 위치/폭 계산
+    // 각 사진의 크기와 가로 위치 (가운데 사진만 크게)
     const lefts = new Array(N);
     const widths = new Array(N);
+    const heights = new Array(N);
     let x = 0;
     for (let i = 0; i < N; i++) {
       const it = items[i];
-      const baseW = Math.min(largeH * it.ratio, stageW * CENTER_MAX_W);
+      const baseH = Math.min(largeH, (stageW * CENTER_MAX_W) / it.ratio);
       const t = ease(Math.max(0, 1 - Math.abs(i - a)));
-      const w = baseW * (SIDE_SCALE + (1 - SIDE_SCALE) * t);
+      const h = baseH * (SIDE_SCALE + (1 - SIDE_SCALE) * t);
       lefts[i] = x;
-      widths[i] = w;
-      x += w + GAP;
+      widths[i] = h * it.ratio;
+      heights[i] = h;
+      x += widths[i] + GAP;
     }
     const k = Math.min(Math.floor(a), N - 1);
     const f = a - k;
     const c0 = lefts[k] + widths[k] / 2;
     const c1 = k + 1 < N ? lefts[k + 1] + widths[k + 1] / 2 : c0;
     const cx = c0 + (c1 - c0) * f;
-
-    // 2) 큰 원통에 감아서 화면에 투영 (화면 밖까지 이어짐)
-    const R = stageW * CYLINDER_RADIUS;
+    const offset = stageW / 2 - cx;
     const half = stageW / 2;
-    const maxAngle = (Math.PI / 2) * 0.985;
-    // 띠 전체(끝의 윗선 ~ 가운데 아랫선)가 세로 가운데 오도록
-    const topY = (stageH - largeH) / 2 + (largeH * TOP_LIFT) / 2;
 
     for (let i = 0; i < N; i++) {
       const el = items[i].el;
-      const a0 = (lefts[i] - cx) / R;
-      const a1 = (lefts[i] + widths[i] - cx) / R;
-      if (a1 < -maxAngle || a0 > maxAngle) {
+      const xL = lefts[i] + offset;
+      const w = widths[i];
+      const h = heights[i];
+      if (xL > stageW + 50 || xL + w < -50) {
         el.style.visibility = "hidden";
         continue;
       }
-      const xL = half + R * Math.sin(Math.max(a0, -maxAngle));
-      const xR = half + R * Math.sin(Math.min(a1, maxAngle));
-      const w = xR - xL;
-      if (w < 1 || xR < 0 || xL > stageW) {
-        el.style.visibility = "hidden";
-        continue;
-      }
-
-      // 윗선·아랫선 곡선 샘플링 → clip-path
-      const SAMPLES = 12;
-      const samples = [];
-      let boxTop = Infinity, boxBot = -Infinity;
-      for (let s = 0; s <= SAMPLES; s++) {
-        const px = xL + (w * s) / SAMPLES;
-        const [yt, yb] = edgeY(px, topY);
-        boxTop = Math.min(boxTop, yt);
-        boxBot = Math.max(boxBot, yb);
-        samples.push([px - xL, yt, yb]);
-      }
-      const fmt = (px, py) => `${px.toFixed(1)}px ${(py - boxTop).toFixed(1)}px`;
-      const topPts = samples.map(([px, yt]) => fmt(px, yt));
-      const botPts = samples.slice().reverse().map(([px, , yb]) => fmt(px, yb));
-      const poly = topPts.concat(botPts).join(",");
 
       // 가운데에서 멀수록(화면 밖으로 갈수록) 흐리게
-      const dc = Math.min(1, Math.abs((xL + xR) / 2 - half) / half);
+      const dc = Math.min(1, Math.abs(xL + w / 2 - half) / half);
       const fe = Math.max(0, (dc - FADE_FLAT) / (1 - FADE_FLAT));
       el.style.opacity = (1 - (1 - EDGE_OPACITY) * Math.pow(fe, 1.6)).toFixed(3);
 
+      // 가운데 온 사진만 컬러, 나머지는 흑백 (가운데로 올수록 서서히 컬러로)
+      const color = ease(Math.max(0, 1 - Math.abs(i - a)));
+      el.style.filter = `grayscale(${(1 - color).toFixed(3)})`;
+
       el.style.visibility = "visible";
       el.style.width = `${w}px`;
-      el.style.height = `${boxBot - boxTop}px`;
-      el.style.clipPath = `polygon(${poly})`;
-      el.style.transform = `translate3d(${xL}px, ${boxTop}px, 0)`;
+      el.style.height = `${h}px`;
+      el.style.transform = `translate3d(${xL}px, ${(stageH - h) / 2}px, 0)`;
     }
   }
 

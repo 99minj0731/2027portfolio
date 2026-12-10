@@ -66,13 +66,21 @@ a { color: inherit; text-decoration: none; }
 /* =========================================================
    히어로
    ========================================================= */
+/* 히어로는 화면 높이의 여러 배로 길게 두고, 안쪽을 sticky 로 고정해
+   스크롤 진행도에 따라 연출 (js/hero.js) */
 .hero {
   position: relative;
-  min-height: 920px;
+  height: 300vh;
+}
+
+.hero__sticky {
+  position: sticky;
+  top: 0;
   height: 100vh;
-  max-height: 1000px;
+  min-height: 600px;
   display: flex;
   justify-content: center;
+  align-items: center; /* 문구 + 검색창 묶음을 화면 정가운데에 */
   overflow: hidden;
 }
 
@@ -80,6 +88,7 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   inset: 0;
   pointer-events: none;
+  will-change: opacity, transform;
 }
 
 .blob {
@@ -164,11 +173,33 @@ a { color: inherit; text-decoration: none; }
   z-index: 1;
   width: 100%;
   max-width: 980px;
-  padding: 200px 20px 0;
+  padding: 0 20px;
+  /* 검색창이 화면 세로 정가운데에 오도록,
+     (위 문구 높이 + 문구~검색창 간격)의 절반만큼 묶음을 위로 올림 */
+  --headline-h: clamp(80px, 8vw, 116px);
+  --search-gap: 60px;
+  transform: translateY(calc((var(--headline-h) + var(--search-gap)) / -2));
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+}
+
+/* 두 문구를 같은 자리에 겹쳐 두고 스크롤에 따라 교체 */
+.hero__headline {
+  position: relative;
+  width: 100%;
+  height: var(--headline-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero__title,
+.hero__sub {
+  position: absolute;
+  left: 0;
+  right: 0;
+  will-change: opacity, transform, filter;
 }
 
 .hero__title {
@@ -186,7 +217,8 @@ a { color: inherit; text-decoration: none; }
 
 /* 검색창 */
 .search {
-  margin-top: 60px;
+  will-change: opacity, transform, filter;
+  margin-top: var(--search-gap);
   width: 100%;
   max-width: 770px;
   height: 78px;
@@ -230,12 +262,15 @@ a { color: inherit; text-decoration: none; }
 .search__input::placeholder { color: #6f6f74; }
 
 .hero__sub {
-  margin: 250px 0 0;
-  font-size: clamp(20px, 2vw, 27px);
-  font-weight: 300;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  color: #222;
+  margin: 0;
+  opacity: 0;
+  /* 첫 번째 문구(.hero__title)와 같은 크기 */
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 200;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: #111;
+  word-break: keep-all;
 }
 
 /* =========================================================
@@ -316,7 +351,7 @@ a { color: inherit; text-decoration: none; }
   margin: 0;
   overflow: hidden;
   background: #eee;
-  will-change: transform, width, height, clip-path, opacity;
+  will-change: transform, width, height, opacity, filter;
 }
 .about__item img {
   display: block;
@@ -379,11 +414,9 @@ a { color: inherit; text-decoration: none; }
   .nav { top: 12px; right: 12px; gap: 8px; }
   .nav__pill { height: 34px; padding: 0 16px; font-size: 13px; }
 
-  .hero { min-height: 720px; }
-  .hero__inner { padding-top: 150px; }
-  .search { height: 60px; margin-top: 40px; padding: 0 20px; }
+  .hero__inner { --search-gap: 40px; }
+  .search { height: 60px; padding: 0 20px; }
   .search__input { font-size: 15px; }
-  .hero__sub { margin-top: 160px; }
 
   .about__text, .about__year { font-size: 15px; }
 }
