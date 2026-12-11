@@ -70,7 +70,7 @@ a { color: inherit; text-decoration: none; }
    스크롤 진행도에 따라 연출 (js/hero.js) */
 .hero {
   position: relative;
-  height: 300vh;
+  height: 250vh;
 }
 
 .hero__sticky {
@@ -85,10 +85,12 @@ a { color: inherit; text-decoration: none; }
 }
 
 .hero__bg {
-  position: absolute;
+  /* 페이지 전체 고정 배경: 스크롤해도 화면에 그대로 남음 */
+  position: fixed;
   inset: 0;
+  z-index: -1;
+  overflow: hidden;
   pointer-events: none;
-  will-change: opacity, transform;
 }
 
 .blob {
@@ -259,7 +261,11 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: -0.01em;
   caret-color: var(--accent);
 }
-.search__input::placeholder { color: #6f6f74; }
+.search__input::placeholder {
+  color: #6f6f74;
+  transition: opacity 0.45s ease;
+}
+.search__input.is-ph-hidden::placeholder { opacity: 0; }
 
 .hero__sub {
   margin: 0;
@@ -273,6 +279,111 @@ a { color: inherit; text-decoration: none; }
   word-break: keep-all;
 }
 
+/* ---------- 문구 교체 (2초 뒤 자동, js/hero.js 가 .is-swapped 추가) ---------- */
+.hero__title {
+  animation: heroTitleIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  transition: opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease;
+}
+.hero__sub {
+  transform: translateY(24px);
+  filter: blur(6px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.7s ease;
+}
+.hero__headline.is-swapped .hero__title {
+  opacity: 0;
+  transform: translateY(-24px);
+  filter: blur(6px);
+}
+.hero__headline.is-swapped .hero__sub {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition-delay: 0.25s;
+}
+@keyframes heroTitleIn {
+  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+/* =========================================================
+   레고
+   ========================================================= */
+/* 제목 위의 파란 레고 */
+.lego-main {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  width: 150px;
+  height: 103px; /* 이미지 비율 649 x 446 */
+  margin-left: -75px;
+  pointer-events: none;
+}
+.lego-main__brick {
+  position: absolute;
+  inset: 0;
+  display: block;
+  filter: drop-shadow(0 12px 16px rgba(30, 80, 200, 0.28));
+  animation: legoDrop 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) 0.2s both,
+             legoBob 3.2s ease-in-out 1.2s infinite;
+  transform-origin: 50% 100%;
+}
+.lego-main__brick img,
+.lego-piece img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* 펑! */
+.lego-main.is-pop .lego-main__brick {
+  animation: legoPop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both,
+             legoBob 3.2s ease-in-out 0.6s infinite;
+}
+
+@keyframes legoDrop {
+  0%   { opacity: 0; transform: translateY(-40px) scale(0.8); }
+  60%  { opacity: 1; transform: translateY(0) scale(1.05, 0.92); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes legoBob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50%      { transform: translateY(-6px) rotate(-3deg); }
+}
+@keyframes legoPop {
+  0%   { transform: scale(1); }
+  25%  { transform: scale(1.18, 0.78); }   /* 꾹 눌렸다가 */
+  55%  { transform: scale(0.9, 1.2) translateY(-8px); } /* 펑 */
+  100% { transform: scale(1); }
+}
+
+
+/* 흩어지는 레고 조각들 */
+.lego-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.lego-piece {
+  position: absolute;
+  /* left/top/width/height/--rot 은 js/hero.js 에서 지정 */
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+  filter: drop-shadow(0 14px 18px rgba(40, 60, 120, 0.18));
+}
+.lego-piece__float {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: legoFloat var(--float-dur, 5s) ease-in-out var(--float-delay, 0s) infinite;
+}
+@keyframes legoFloat {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50%      { transform: translateY(-10px) rotate(4deg); }
+}
+
 /* =========================================================
    ABOUT ME — 가로 스크롤 갤러리
    ========================================================= */
@@ -280,6 +391,34 @@ a { color: inherit; text-decoration: none; }
   position: relative;
   /* 실제 높이는 main.js 에서 사진 수에 맞춰 설정 */
   height: 400vh;
+  /* 히어로의 마지막 한 화면과 겹치게 → 히어로가 끝나는 순간 ABOUT 이
+     이미 화면에 고정된 상태라 밑에서 밀려 올라오지 않음 */
+  margin-top: -100vh;
+}
+
+/* 화면에 고정되기 전에는 숨김 → 고정되면(.is-in) 제목 먼저, 이어서 사진·문구 */
+.about__head,
+.about__body {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.about.is-in .about__head {
+  opacity: 1;
+  transform: none;
+}
+.about.is-in .about__body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.5s; /* 제목이 나오고 0.5초 뒤 */
+}
+.about__body {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .about__sticky {
@@ -349,11 +488,37 @@ a { color: inherit; text-decoration: none; }
   top: 0;
   left: 0;
   margin: 0;
-  overflow: hidden;
-  background: #eee;
-  will-change: transform, width, height, opacity, filter;
+  will-change: transform, width, height, opacity;
 }
-.about__item img {
+
+/* ---------- 폴라로이드 ----------
+   흰 테두리(위·양옆 얇게, 아래 넓게) + 정사각 사진 + 아래 여백에 photo 글 */
+.polaroid {
+  display: flex;
+  flex-direction: column;
+  /* --pw: 폴라로이드 폭 (js/main.js 가 지정) */
+  padding: calc(var(--pw, 300px) * 0.065) calc(var(--pw, 300px) * 0.065) 0;
+  background:
+    radial-gradient(rgba(0, 0, 0, 0.035) 0.6px, transparent 0.8px) 0 0 / 5px 5px,
+    linear-gradient(180deg, #ffffff 0%, #f7f7f6 100%);
+  border-radius: 2px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 10px 28px rgba(40, 50, 90, 0.16);
+}
+.polaroid__photo {
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #1d1d1f;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.polaroid__photo img {
+  /* 기본은 흑백, 마우스를 올리면 컬러로 */
+  filter: grayscale(1);
+  transition: filter 0.6s ease;
   display: block;
   width: 100%;
   height: 100%;
@@ -361,13 +526,31 @@ a { color: inherit; text-decoration: none; }
   user-select: none;
   -webkit-user-drag: none;
 }
+.polaroid:hover .polaroid__photo img {
+  filter: grayscale(0);
+}
+.polaroid__label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 4%;
+  font-size: calc(var(--pw, 300px) * 0.05); /* 폴라로이드 크기에 비례 */
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: #555;
+  text-align: center;
+  word-break: keep-all;
+}
 
 /* 사진 파일이 아직 없을 때 보이는 자리표시 */
-.about__item.is-missing {
+.polaroid.is-missing .polaroid__photo {
   background: linear-gradient(135deg, #e9eaff, #dfe9fb);
 }
-.about__item.is-missing img { display: none; }
-.about__item.is-missing::after {
+.polaroid.is-missing img { display: none; }
+.polaroid.is-missing .polaroid__photo::after {
   content: attr(data-num);
   position: absolute;
   inset: 0;
@@ -423,5 +606,6 @@ a { color: inherit; text-decoration: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .blob { animation: none !important; }
+  .lego-main__brick, .lego-piece__float, .hero__title { animation: none !important; }
   .about__caption { transition: none; }
 }

@@ -11,30 +11,39 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    <!-- ===== 페이지 전체 고정 배경 (보라색 그라데이션, 스크롤해도 유지) ===== -->
+    <div class="hero__bg" id="heroBg" aria-hidden="true">
+      <span class="blob blob--1"></span>
+      <span class="blob blob--2"></span>
+      <span class="blob blob--3"></span>
+      <span class="blob blob--4"></span>
+      <span class="blob blob--5"></span>
+      <span class="blob blob--6"></span>
+    </div>
+
     <!-- ===== 상단 내비게이션 ===== -->
     <header class="nav">
       <a href="#" class="nav__pill nav__pill--gray">김민정</a>
       <a href="#" class="nav__pill nav__pill--blue">2027 포트폴리오</a>
     </header>
 
-    <!-- ===== 히어로 (스크롤하면 단계별로 연출) =====
-         1) "안녕하세요…" → 2) "다양한 조각을…" 로 교체 → 3) 배경·검색창·문구 퇴장 → ABOUT ME -->
+    <!-- ===== 히어로 =====
+         1) "어떤 디자이너를 찾으시나요?" + 파란 레고
+         2) 2초 뒤 자동으로 "다양한 조각을…" 로 교체 + 레고가 펑! 하고 흩어짐
+         3) 스크롤하면 검색창·문구·레고 퇴장 → ABOUT ME (배경은 유지) -->
     <section class="hero" id="hero">
       <div class="hero__sticky">
-        <div class="hero__bg" id="heroBg" aria-hidden="true">
-          <span class="blob blob--1"></span>
-          <span class="blob blob--2"></span>
-          <span class="blob blob--3"></span>
-          <span class="blob blob--4"></span>
-          <span class="blob blob--5"></span>
-          <span class="blob blob--6"></span>
-        </div>
+        <!-- 펑! 하고 흩어지는 레고 조각들이 들어가는 자리 (js/hero.js 가 채움) -->
+        <div class="lego-layer" id="legoLayer" aria-hidden="true"></div>
 
         <div class="hero__inner">
           <div class="hero__headline" id="heroHeadline">
+            <!-- 제목 위의 파란 레고 -->
+            <div class="lego-main" id="legoMain" aria-hidden="true">
+              <span class="lego-main__brick" id="legoMainBrick"></span>
+            </div>
             <h1 class="hero__title" id="heroTitle">
-              안녕하세요<span class="dot">.</span><br />
-              디자이너를 찾으시나요<span class="dot">?</span>
+              어떤 디자이너를 찾으시나요<span class="dot">?</span>
             </h1>
             <p class="hero__sub" id="heroSub">
               다양한 조각을 연결해 새로운 가능성을 만드는<br />
@@ -85,22 +94,28 @@
       </div>
     </section>
 
-    <!-- ===== ABOUT ME (가로 스크롤 갤러리) ===== -->
+    <!-- ===== ABOUT ME (가로 스크롤 갤러리)
+         히어로 끝과 겹쳐 있어서 밑에서 밀려 올라오지 않고 제자리에서 페이드인 ===== -->
     <section class="about" id="about">
       <div class="about__sticky">
         <div class="about__head">
-          <p class="about__eyebrow">Kim Minjeong</p>
+          <p class="about__eyebrow">저를 소개합니다.</p>
           <h2 class="about__title">The Journey of Minjeong Kim</h2>
-          <button type="button" class="about__skip" id="aboutSkip">Skip</button>
+          <button type="button" class="about__skip" id="aboutSkip">
+            건너뛰기
+          </button>
         </div>
 
-        <div class="about__stage">
-          <div class="about__track" id="aboutTrack"></div>
-        </div>
+        <!-- 제목이 먼저 나타난 뒤, 이 부분(사진 + 문구)이 이어서 나타남 -->
+        <div class="about__body">
+          <div class="about__stage">
+            <div class="about__track" id="aboutTrack"></div>
+          </div>
 
-        <div class="about__caption" id="aboutCaption">
-          <p class="about__year" id="aboutYear"></p>
-          <p class="about__text" id="aboutText"></p>
+          <div class="about__caption" id="aboutCaption">
+            <p class="about__year" id="aboutYear"></p>
+            <p class="about__text" id="aboutText"></p>
+          </div>
         </div>
       </div>
     </section>

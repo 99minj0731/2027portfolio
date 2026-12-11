@@ -18,9 +18,9 @@
 
   /* ---------- 조절 가능한 값 ---------- */
   const SCROLL_PER_IMAGE = 0.45; // 사진 1장 넘기는 데 필요한 스크롤 (화면 높이 배수)
-  const GAP = 10;                 // 사진 사이 간격(px)
+  const GAP = 28;                 // 사진 사이 간격(px)
   const SMOOTH = 0.12;            // 0~1, 작을수록 부드럽고 느리게 따라옴
-  const DEFAULT_RATIO = 4 / 3;    // 사진 로딩 전 기본 가로세로비
+  const POLAROID_RATIO = 88 / 107; // 폴라로이드 가로/세로 비율 (정사각 사진 + 아래 넓은 여백)
 
   /* ---------- 슬라이드 모양 ---------- */
   const PHOTO_HEIGHT = 0.3;       // 가운데 사진 높이 (화면 폭 배수, 최대 화면 높이의 90%)
@@ -29,30 +29,38 @@
   const EDGE_OPACITY = 0.15;      // 0~1, 화면 끝에서의 불투명도 (작을수록 흐림)
   const FADE_FLAT = 0.1;          // 0~1, 가운데에서 투명도 없이 유지되는 구간
 
-  /* ---------- 아이템 생성 ---------- */
+  /* ---------- 아이템 생성 (폴라로이드) ----------
+     <figure class="about__item polaroid">
+       <div class="polaroid__photo"><img></div>
+       <figcaption class="polaroid__label">photo 글</figcaption>
+     </figure> */
   const items = images.map((src, i) => {
     const fig = document.createElement("figure");
-    fig.className = "about__item";
-    fig.dataset.num = String(i + 1);
+    fig.className = "about__item polaroid";
+
+    const photo = document.createElement("div");
+    photo.className = "polaroid__photo";
+    photo.dataset.num = String(i + 1);
+
     const img = document.createElement("img");
     img.alt = "";
     img.decoding = "async";
     img.loading = i < 6 ? "eager" : "lazy";
     img.draggable = false;
-    const state = { el: fig, ratio: DEFAULT_RATIO };
-    img.addEventListener("load", () => {
-      if (img.naturalWidth && img.naturalHeight) {
-        state.ratio = img.naturalWidth / img.naturalHeight;
-        requestRender();
-      }
-    });
-    img.addEventListener("error", () => {
-      fig.classList.add("is-missing");
-    });
+    img.addEventListener("error", () => fig.classList.add("is-missing"));
     img.src = src;
-    fig.appendChild(img);
+    photo.appendChild(img);
+
+    // 폴라로이드 아래 흰 여백: 이 사진에 해당하는 항목의 photo (about-data.js)
+    const label = document.createElement("figcaption");
+    label.className = "polaroid__label";
+    const c = captions[captionIndexFor(i)];
+    label.textContent = (c && c.photo) || "";
+
+    fig.appendChild(photo);
+    fig.appendChild(label);
     track.appendChild(fig);
-    return state;
+    return { el: fig, ratio: POLAROID_RATIO };
   });
 
   /* ---------- 크기 계산 ---------- */
@@ -119,12 +127,11 @@
       const fe = Math.max(0, (dc - FADE_FLAT) / (1 - FADE_FLAT));
       el.style.opacity = (1 - (1 - EDGE_OPACITY) * Math.pow(fe, 1.6)).toFixed(3);
 
-      // 가운데 온 사진만 컬러, 나머지는 흑백 (가운데로 올수록 서서히 컬러로)
-      const color = ease(Math.max(0, 1 - Math.abs(i - a)));
-      el.style.filter = `grayscale(${(1 - color).toFixed(3)})`;
+      // 흑백 → 마우스 올리면 컬러: css/style.css 의 .about__item img 에서 처리
 
       el.style.visibility = "visible";
       el.style.width = `${w}px`;
+      el.style.setProperty("--pw", `${w}px`);
       el.style.height = `${h}px`;
       el.style.transform = `translate3d(${xL}px, ${(stageH - h) / 2}px, 0)`;
     }
@@ -178,8 +185,15 @@
     if (!raf) raf = requestAnimationFrame(frame);
   }
 
+  // 섹션이 화면에 고정되면 제목 → 사진·문구 순서로 페이드인
+  function updateReveal() {
+    const pinned = section.getBoundingClientRect().top <= 1;
+    section.classList.toggle("is-in", pinned);
+  }
+
   function onScroll() {
     target = targetIndex();
+    updateReveal();
     requestRender();
   }
 
@@ -200,6 +214,7 @@
   window.addEventListener("resize", onResize);
 
   measure();
+  updateReveal();
   target = current = targetIndex();
   layout(current);
   setCaption(captionIndexFor(Math.round(current)), true);
