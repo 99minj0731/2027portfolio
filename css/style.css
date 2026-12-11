@@ -3,7 +3,9 @@
    ========================================================= */
 *,
 *::before,
-*::after { box-sizing: border-box; }
+*::after {
+  box-sizing: border-box;
+}
 
 :root {
   --ink: #111;
@@ -13,19 +15,30 @@
   --bg: #ffffff;
 }
 
-html { scroll-behavior: auto; }
+html {
+  scroll-behavior: auto;
+}
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
-    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-family:
+    "Pretendard Variable",
+    Pretendard,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-a { color: inherit; text-decoration: none; }
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
 /* =========================================================
    상단 내비게이션
@@ -48,9 +61,13 @@ a { color: inherit; text-decoration: none; }
   font-size: 15px;
   font-weight: 400;
   letter-spacing: -0.01em;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
-.nav__pill:hover { transform: translateY(-1px); }
+.nav__pill:hover {
+  transform: translateY(-1px);
+}
 
 .nav__pill--gray {
   background: rgba(240, 240, 242, 0.9);
@@ -102,72 +119,142 @@ a { color: inherit; text-decoration: none; }
 
 /* 큰 라벤더 바탕 구름 */
 .blob--1 {
-  width: 78vw; height: 78vw;
-  max-width: 1100px; max-height: 1100px;
-  left: 50%; top: 42%;
+  width: 78vw;
+  height: 78vw;
+  max-width: 1100px;
+  max-height: 1100px;
+  left: 50%;
+  top: 42%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(186, 190, 255, 0.95) 0%, rgba(206, 208, 255, 0.75) 48%, rgba(255,255,255,0) 72%);
+  background: radial-gradient(
+    circle,
+    rgba(186, 190, 255, 0.95) 0%,
+    rgba(206, 208, 255, 0.75) 48%,
+    rgba(255, 255, 255, 0) 72%
+  );
   filter: blur(40px);
   animation: float1 18s ease-in-out infinite;
 }
 /* 오른쪽 위 진한 보라 */
 .blob--2 {
-  width: 34vw; height: 34vw;
-  max-width: 480px; max-height: 480px;
-  right: 12%; top: 12%;
-  background: radial-gradient(circle, rgba(120, 128, 248, 1) 0%, rgba(150, 156, 252, 0.65) 45%, rgba(255,255,255,0) 72%);
+  width: 34vw;
+  height: 34vw;
+  max-width: 480px;
+  max-height: 480px;
+  right: 12%;
+  top: 12%;
+  background: radial-gradient(
+    circle,
+    rgba(120, 128, 248, 1) 0%,
+    rgba(150, 156, 252, 0.65) 45%,
+    rgba(255, 255, 255, 0) 72%
+  );
   animation: float2 16s ease-in-out infinite;
 }
 /* 왼쪽 위 하늘색 */
 .blob--3 {
-  width: 30vw; height: 30vw;
-  max-width: 420px; max-height: 420px;
-  left: 2%; top: 14%;
-  background: radial-gradient(circle, rgba(160, 190, 252, 0.95) 0%, rgba(195, 212, 255, 0.6) 50%, rgba(255,255,255,0) 72%);
+  width: 30vw;
+  height: 30vw;
+  max-width: 420px;
+  max-height: 420px;
+  left: 2%;
+  top: 14%;
+  background: radial-gradient(
+    circle,
+    rgba(160, 190, 252, 0.95) 0%,
+    rgba(195, 212, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0) 72%
+  );
   animation: float3 20s ease-in-out infinite;
 }
 /* 왼쪽 아래 진한 보라 */
 .blob--4 {
-  width: 32vw; height: 32vw;
-  max-width: 460px; max-height: 460px;
-  left: 18%; top: 44%;
-  background: radial-gradient(circle, rgba(128, 134, 250, 1) 0%, rgba(160, 166, 252, 0.65) 45%, rgba(255,255,255,0) 72%);
+  width: 32vw;
+  height: 32vw;
+  max-width: 460px;
+  max-height: 460px;
+  left: 18%;
+  top: 44%;
+  background: radial-gradient(
+    circle,
+    rgba(128, 134, 250, 1) 0%,
+    rgba(160, 166, 252, 0.65) 45%,
+    rgba(255, 255, 255, 0) 72%
+  );
   animation: float2 22s ease-in-out infinite reverse;
 }
 /* 가운데 아래 하늘색 */
 .blob--5 {
-  width: 28vw; height: 28vw;
-  max-width: 400px; max-height: 400px;
-  left: 48%; top: 46%;
-  background: radial-gradient(circle, rgba(168, 200, 252, 0.95) 0%, rgba(200, 220, 255, 0.6) 50%, rgba(255,255,255,0) 72%);
+  width: 28vw;
+  height: 28vw;
+  max-width: 400px;
+  max-height: 400px;
+  left: 48%;
+  top: 46%;
+  background: radial-gradient(
+    circle,
+    rgba(168, 200, 252, 0.95) 0%,
+    rgba(200, 220, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0) 72%
+  );
   animation: float1 19s ease-in-out infinite reverse;
 }
 /* 하단 넓게 퍼지는 연보라 */
 .blob--6 {
-  width: 70vw; height: 36vw;
-  max-width: 1000px; max-height: 520px;
-  left: 50%; top: 58%;
+  width: 70vw;
+  height: 36vw;
+  max-width: 1000px;
+  max-height: 520px;
+  left: 50%;
+  top: 58%;
   transform: translateX(-50%);
-  background: radial-gradient(ellipse, rgba(210, 212, 255, 0.75) 0%, rgba(230, 230, 255, 0.4) 50%, rgba(255,255,255,0) 72%);
+  background: radial-gradient(
+    ellipse,
+    rgba(210, 212, 255, 0.75) 0%,
+    rgba(230, 230, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0) 72%
+  );
   animation: float3 24s ease-in-out infinite;
 }
 
 @keyframes float1 {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); }
-  50%      { transform: translate(-48%, -52%) scale(1.04); }
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-48%, -52%) scale(1.04);
+  }
 }
 @keyframes float2 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50%      { transform: translate(-3vw, 2vw) scale(1.08); }
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-3vw, 2vw) scale(1.08);
+  }
 }
 @keyframes float3 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50%      { transform: translate(2vw, -1.5vw) scale(1.05); }
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(2vw, -1.5vw) scale(1.05);
+  }
 }
-.blob--6 { animation-name: float6; }
+.blob--6 {
+  animation-name: float6;
+}
 @keyframes float6 {
-  0%, 100% { transform: translateX(-50%) scale(1); }
-  50%      { transform: translateX(-48%) scale(1.06); }
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    transform: translateX(-48%) scale(1.06);
+  }
 }
 
 .hero__inner {
@@ -230,12 +317,18 @@ a { color: inherit; text-decoration: none; }
   padding: 0 34px 0 30px;
   border-radius: 999px;
   background: #fff;
-  box-shadow: 0 10px 30px rgba(90, 96, 180, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-shadow:
+    0 10px 30px rgba(90, 96, 180, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.04);
   cursor: text;
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
 }
 .search:focus-within {
-  box-shadow: 0 14px 40px rgba(90, 96, 180, 0.2), 0 2px 6px rgba(0, 0, 0, 0.05);
+  box-shadow:
+    0 14px 40px rgba(90, 96, 180, 0.2),
+    0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 .search__icon {
@@ -245,7 +338,10 @@ a { color: inherit; text-decoration: none; }
   justify-content: center;
   color: #111;
 }
-.search__icon--mic { color: #444; cursor: pointer; }
+.search__icon--mic {
+  color: #444;
+  cursor: pointer;
+}
 
 .search__input {
   flex: 1;
@@ -265,7 +361,9 @@ a { color: inherit; text-decoration: none; }
   color: #6f6f74;
   transition: opacity 0.45s ease;
 }
-.search__input.is-ph-hidden::placeholder { opacity: 0; }
+.search__input.is-ph-hidden::placeholder {
+  opacity: 0;
+}
 
 .hero__sub {
   margin: 0;
@@ -282,12 +380,18 @@ a { color: inherit; text-decoration: none; }
 /* ---------- 문구 교체 (2초 뒤 자동, js/hero.js 가 .is-swapped 추가) ---------- */
 .hero__title {
   animation: heroTitleIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  transition: opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease,
+    filter 0.6s ease;
 }
 .hero__sub {
   transform: translateY(24px);
   filter: blur(6px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.7s ease;
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.7s ease;
 }
 .hero__headline.is-swapped .hero__title {
   opacity: 0;
@@ -301,8 +405,16 @@ a { color: inherit; text-decoration: none; }
   transition-delay: 0.25s;
 }
 @keyframes heroTitleIn {
-  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
-  to   { opacity: 1; transform: none; filter: none; }
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
 }
 
 /* =========================================================
@@ -323,8 +435,9 @@ a { color: inherit; text-decoration: none; }
   inset: 0;
   display: block;
   filter: drop-shadow(0 12px 16px rgba(30, 80, 200, 0.28));
-  animation: legoDrop 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) 0.2s both,
-             legoBob 3.2s ease-in-out 1.2s infinite;
+  animation:
+    legoDrop 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) 0.2s both,
+    legoBob 3.2s ease-in-out 1.2s infinite;
   transform-origin: 50% 100%;
 }
 .lego-main__brick img,
@@ -338,26 +451,48 @@ a { color: inherit; text-decoration: none; }
 }
 /* 펑! */
 .lego-main.is-pop .lego-main__brick {
-  animation: legoPop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both,
-             legoBob 3.2s ease-in-out 0.6s infinite;
+  animation:
+    legoPop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both,
+    legoBob 3.2s ease-in-out 0.6s infinite;
 }
 
 @keyframes legoDrop {
-  0%   { opacity: 0; transform: translateY(-40px) scale(0.8); }
-  60%  { opacity: 1; transform: translateY(0) scale(1.05, 0.92); }
-  100% { opacity: 1; transform: none; }
+  0% {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.8);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(1.05, 0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes legoBob {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  50%      { transform: translateY(-6px) rotate(-3deg); }
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-3deg);
+  }
 }
 @keyframes legoPop {
-  0%   { transform: scale(1); }
-  25%  { transform: scale(1.18, 0.78); }   /* 꾹 눌렸다가 */
-  55%  { transform: scale(0.9, 1.2) translateY(-8px); } /* 펑 */
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.18, 0.78);
+  } /* 꾹 눌렸다가 */
+  55% {
+    transform: scale(0.9, 1.2) translateY(-8px);
+  } /* 펑 */
+  100% {
+    transform: scale(1);
+  }
 }
-
 
 /* 흩어지는 레고 조각들 */
 .lego-layer {
@@ -377,11 +512,17 @@ a { color: inherit; text-decoration: none; }
   display: block;
   width: 100%;
   height: 100%;
-  animation: legoFloat var(--float-dur, 5s) ease-in-out var(--float-delay, 0s) infinite;
+  animation: legoFloat var(--float-dur, 5s) ease-in-out var(--float-delay, 0s)
+    infinite;
 }
 @keyframes legoFloat {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  50%      { transform: translateY(-10px) rotate(4deg); }
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
 }
 
 /* =========================================================
@@ -401,7 +542,9 @@ a { color: inherit; text-decoration: none; }
 .about__body {
   opacity: 0;
   transform: translateY(16px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .about.is-in .about__head {
   opacity: 1;
@@ -447,10 +590,12 @@ a { color: inherit; text-decoration: none; }
 
 .about__title {
   margin: 0;
-  font-size: clamp(40px, 4.6vw, 60px);
-  font-weight: 800;
+  /* 첫 화면 제목(.hero__title)과 같은 크기·굵기 */
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 200;
   letter-spacing: -0.02em;
-  line-height: 1;
+  line-height: 1.22;
+  color: #111;
 }
 
 .about__skip {
@@ -464,15 +609,31 @@ a { color: inherit; text-decoration: none; }
   font-size: 17px;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
-.about__skip:hover { transform: scale(1.05); }
+.about__skip:hover {
+  transform: scale(1.05);
+}
 
 .about__stage {
   position: relative;
   /* 화면 양 끝으로 갈수록 사진이 사라지듯 흐려짐 */
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
-          mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 14%,
+    #000 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 14%,
+    #000 86%,
+    transparent 100%
+  );
   flex: 1;
   width: 100%;
   min-height: 0;
@@ -549,7 +710,9 @@ a { color: inherit; text-decoration: none; }
 .polaroid.is-missing .polaroid__photo {
   background: linear-gradient(135deg, #e9eaff, #dfe9fb);
 }
-.polaroid.is-missing img { display: none; }
+.polaroid.is-missing img {
+  display: none;
+}
 .polaroid.is-missing .polaroid__photo::after {
   content: attr(data-num);
   position: absolute;
@@ -567,7 +730,9 @@ a { color: inherit; text-decoration: none; }
   height: clamp(130px, 20vh, 200px);
   padding: 0 20px;
   text-align: center;
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
 }
 .about__caption.is-out {
   opacity: 0;
@@ -594,18 +759,170 @@ a { color: inherit; text-decoration: none; }
    반응형
    ========================================================= */
 @media (max-width: 720px) {
-  .nav { top: 12px; right: 12px; gap: 8px; }
-  .nav__pill { height: 34px; padding: 0 16px; font-size: 13px; }
+  .nav {
+    top: 12px;
+    right: 12px;
+    gap: 8px;
+  }
+  .nav__pill {
+    height: 34px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
 
-  .hero__inner { --search-gap: 40px; }
-  .search { height: 60px; padding: 0 20px; }
-  .search__input { font-size: 15px; }
+  .hero__inner {
+    --search-gap: 40px;
+  }
+  .search {
+    height: 60px;
+    padding: 0 20px;
+  }
+  .search__input {
+    font-size: 15px;
+  }
 
-  .about__text, .about__year { font-size: 15px; }
+  .about__text,
+  .about__year {
+    font-size: 15px;
+  }
+}
+
+/* =========================================================
+   SKILLS
+   ========================================================= */
+.skills {
+  position: relative;
+  height: 200vh;
+  /* ABOUT 의 마지막 한 화면과 겹치게 → 밑에서 밀려 올라오지 않고 제자리에서 등장 */
+  margin-top: -100vh;
+}
+.skills__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px;
+  overflow: hidden;
+}
+/* 제목 위치·크기는 ABOUT 제목(.about__head)과 똑같이
+   → 스크롤하면 같은 자리에서 글자만 바뀌는 것처럼 보임 */
+.skills__head {
+  flex: none;
+  padding-top: clamp(28px, 6vh, 64px);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.skills.is-in .skills__head { opacity: 1; transform: none; }
+.skills__eyebrow {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #666;
+}
+.skills__title {
+  margin: 0;
+  /* 첫 화면 제목과 같은 크기·굵기 */
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 200;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  color: #111;
+}
+
+.skills__list {
+  margin: auto 0; /* 제목 아래 남은 공간의 가운데 */
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 3.4vh, 36px);
+  width: min(1340px, 100%);
+}
+.skills__group {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  align-items: center;
+  gap: 28px;
+}
+.skills__group-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  color: #555;
+  text-align: right;
+}
+.skills__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 아이콘 하나씩 차례로 페이드인 (위치 이동 없음) */
+.skill {
+  --size: clamp(56px, 5vw, 80px);
+  width: calc(var(--size) + 30px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 0.6s ease var(--d, 0s);
+}
+.skills.is-in .skill { opacity: 1; }
+.skill__icon {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 24%;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 8px 20px rgba(40, 50, 90, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.skill__icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+.skill:hover .skill__icon {
+  transform: translateY(-4px);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 14px 26px rgba(40, 50, 90, 0.2);
+}
+.skill__name {
+  font-size: 15px;
+  color: #555;
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .skills__group { grid-template-columns: 1fr; gap: 10px; }
+  .skills__group-name { text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blob { animation: none !important; }
-  .lego-main__brick, .lego-piece__float, .hero__title { animation: none !important; }
-  .about__caption { transition: none; }
+  .skill { transform: none !important; }
+  .blob {
+    animation: none !important;
+  }
+  .lego-main__brick,
+  .lego-piece__float,
+  .hero__title {
+    animation: none !important;
+  }
+  .about__caption {
+    transition: none;
+  }
 }

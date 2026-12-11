@@ -18,6 +18,8 @@
 
   /* ---------- 조절 가능한 값 ---------- */
   const SCROLL_PER_IMAGE = 0.45; // 사진 1장 넘기는 데 필요한 스크롤 (화면 높이 배수)
+  const END_PAUSE = 0.3;          // 마지막 사진에서 잠시 머무는 스크롤 (화면 높이 배수)
+  const EXIT_LEN = 0.7;           // ABOUT 이 사라지는 데 쓰는 스크롤 (화면 높이 배수) → 이후 SKILLS
   const GAP = 28;                 // 사진 사이 간격(px)
   const SMOOTH = 0.12;            // 0~1, 작을수록 부드럽고 느리게 따라옴
   const POLAROID_RATIO = 88 / 107; // 폴라로이드 가로/세로 비율 (정사각 사진 + 아래 넓은 여백)
@@ -68,7 +70,7 @@
 
   function measure() {
     const vh = window.innerHeight;
-    section.style.height = `${vh + (N - 1) * vh * SCROLL_PER_IMAGE + vh * 0.3}px`;
+    section.style.height = `${vh + (N - 1) * vh * SCROLL_PER_IMAGE + vh * (END_PAUSE + EXIT_LEN)}px`;
     stageW = track.clientWidth;
     stageH = track.clientHeight;
     largeH = Math.max(140, Math.min(stageW * PHOTO_HEIGHT, stageH * 0.9, 560));
@@ -77,7 +79,7 @@
   /* ---------- 스크롤 → 진행도 ---------- */
   function targetIndex() {
     const rect = section.getBoundingClientRect();
-    const total = section.offsetHeight - window.innerHeight - window.innerHeight * 0.3;
+    const total = section.offsetHeight - window.innerHeight - window.innerHeight * (END_PAUSE + EXIT_LEN);
     const p = Math.min(Math.max(-rect.top / total, 0), 1);
     return p * (N - 1);
   }
@@ -186,9 +188,19 @@
   }
 
   // 섹션이 화면에 고정되면 제목 → 사진·문구 순서로 페이드인
+  // 갤러리가 끝나면 스크롤에 따라 ABOUT 전체가 제자리에서 흐려지며 퇴장 (→ SKILLS)
+  const sticky = section.querySelector(".about__sticky");
   function updateReveal() {
-    const pinned = section.getBoundingClientRect().top <= 1;
-    section.classList.toggle("is-in", pinned);
+    const rect = section.getBoundingClientRect();
+    section.classList.toggle("is-in", rect.top <= 1);
+
+    const vh = window.innerHeight;
+    const left = rect.bottom - vh;                    // 고정이 풀리기까지 남은 스크롤
+    let out = 1 - (left - vh * 0.1) / (vh * (EXIT_LEN - 0.1));
+    out = Math.min(Math.max(out, 0), 1);
+    out = out * out * (3 - 2 * out);
+    sticky.style.opacity = String(1 - out);
+    sticky.style.pointerEvents = out > 0.5 ? "none" : "";
   }
 
   function onScroll() {
@@ -206,7 +218,7 @@
 
   /* ---------- Skip 버튼: 갤러리 끝으로 ---------- */
   skipBtn.addEventListener("click", () => {
-    const end = section.offsetTop + section.offsetHeight - window.innerHeight + 1;
+    const end = section.offsetTop + section.offsetHeight - window.innerHeight * (1 + EXIT_LEN);
     window.scrollTo({ top: end, behavior: "smooth" });
   });
 
