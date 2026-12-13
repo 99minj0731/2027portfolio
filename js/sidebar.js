@@ -30,17 +30,37 @@
 
   const items = [];
   const groups = [];
+  const catBox = document.getElementById("sbCats");
+  const cats = []; // 카테고리 바로가기 버튼 (스크롤 위치에 따라 강조)
   GROUPS.forEach((g) => {
     const projects = DATA.filter((p) => (p.group || "") === g.key);
     if (!projects.length) return;
 
+    // 위쪽: 카테고리 바로가기 — 누르면 그 묶음이 화면 맨 위로
+    if (catBox && g.key) {
+      const c = document.createElement("a");
+      c.className = "sb__cat";
+      c.href = `#g-${g.key}`;
+      c.textContent = g.name;
+      c.addEventListener("click", (e) => {
+        e.preventDefault();
+        const t = document.getElementById(`g-${g.key}`);
+        if (!t) return;
+        window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 40, behavior: "smooth" });
+        closeMobile();
+      });
+      catBox.appendChild(c);
+      cats.push({ el: c, key: g.key });
+    }
+
+    // 아래쪽: 프로젝트 · 모두 — 누르면 접기/펴기 (처음엔 접힌 상태)
     const wrap = document.createElement("div");
-    wrap.className = "sb__group is-open";
+    wrap.className = "sb__group";
 
     const head = document.createElement("button");
     head.type = "button";
     head.className = "sb__group-head";
-    head.setAttribute("aria-expanded", "true");
+    head.setAttribute("aria-expanded", "false");
     head.innerHTML = `${CHEVRON}<span class="sb__group-name"></span><span class="sb__group-count"></span>`;
     head.querySelector(".sb__group-name").textContent = g.name;
     head.querySelector(".sb__group-count").textContent = projects.length;
@@ -138,7 +158,7 @@
   });
 
   /* ---------- 스크롤: 구간에 따라 접기/펴기 + 현재 메뉴 강조 ---------- */
-  const spy = ["hero", "about", "skills", "certs", "projects"]
+  const spy = ["hero", "about", "skills", "certs", "projects", "contact"]
     .map((id) => ({ id, el: document.getElementById(id), link: sidebar.querySelector(`[data-go="${id}"]`) }))
     .filter((s) => s.el);
 
@@ -155,6 +175,16 @@
     let cur = spy[0];
     spy.forEach((s) => { if (s.el.getBoundingClientRect().top <= 2) cur = s; });
     spy.forEach((s) => s.link && s.link.classList.toggle("is-active", s === cur));
+
+    // 프로젝트 구간에서는 지금 보고 있는 카테고리도 강조
+    let curCat = null;
+    if (cur.id === "projects") {
+      cats.forEach((c) => {
+        const t = document.getElementById(`g-${c.key}`);
+        if (t && t.getBoundingClientRect().top <= window.innerHeight * 0.35) curCat = c;
+      });
+    }
+    cats.forEach((c) => c.el.classList.toggle("is-active", c === curCat));
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });

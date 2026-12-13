@@ -12,7 +12,8 @@
       - group  : 들어갈 묶음 (PROJECT_GROUPS 의 key)
       - title  : 사이드바·카드에 보이는 이름 (제미나이 채팅 제목처럼)
       - tags   : 카드에 작게 붙는 분야 태그 (PROJECT_TAGS 의 key, 여러 개 가능)
-      - thumb  : 카드 대표 이미지 경로 (없으면 "" → 자리표시)
+      - thumb  : 카드 대표 이미지 경로 → images/projects/{id}/thumb.jpg
+                 (파일이 아직 없으면 "이미지 준비 중" 자리표시가 보임)
       - url    : 상세 페이지 주소 (아직 없으면 "" → 카드 위치로 이동)
       - award  : 수상 표시가 필요하면 true
    ========================================================= */
@@ -36,29 +37,133 @@ const PROJECT_TAGS = {
 
 const PROJECTS = [
   /* ----- 브랜드 디자인 ----- */
-  { id: "young-launch", group: "brand", title: "신메뉴 영프파 런칭", tags: ["brand"], thumb: "", url: "" },
-  { id: "brand-etc", group: "brand", title: "메뉴판 · 배너 · 전단지 모음", tags: ["brand"], thumb: "", url: "" },
+  {
+    id: "young-launch",
+    group: "brand",
+    title: "신메뉴 영프파 런칭",
+    tags: ["AI", "Poster design", "Photography", "Copywriting"],
+    thumb: "images/projects/young-launch/thumb.jpg",
+    url: "",
+  },
+  {
+    id: "matcha-cassava",
+    group: "brand",
+    title: "말차라떼 · 카사바칩 메뉴 비주얼",
+    tags: ["ai", "Poster design", "Copywriting"],
+    thumb: "images/projects/matcha-cassava/thumb.jpg",
+    url: "",
+  },
+  {
+    id: "key-image",
+    group: "brand",
+    title: "배달앱 대문 키 이미지 5종 리뉴얼",
+    tags: ["ai", "branding"],
+    thumb: "images/projects/key-image/thumb.jpg",
+    url: "",
+  },
+  {
+    id: "brand-etc",
+    group: "brand",
+    title: "메뉴판 · 배너 · 전단지 모음",
+    tags: ["AI", "brand"],
+    thumb: "images/projects/brand-etc/thumb.jpg",
+    url: "",
+  },
 
   /* ----- 패키지 디자인 ----- */
-  { id: "poke-bowl", group: "package", title: "포케 용기 디자인", tags: ["package"], thumb: "", url: "" },
-  { id: "lunchbox", group: "package", title: "도시락 용기 디자인", tags: ["package"], thumb: "", url: "" },
-  { id: "cup-holder", group: "package", title: "컵홀더 디자인", tags: ["package"], thumb: "", url: "" },
-  { id: "frozen-veg", group: "package", title: "냉동야채믹스 패키지 디자인", tags: ["package"], thumb: "", url: "" },
-
-  /* ----- AI 크리에이티브 ----- */
-  { id: "ai-menu-photo", group: "ai", title: "촬영 없이 AI로 메뉴 사진 제작", tags: ["ai"], thumb: "", url: "" },
-  { id: "matcha-cassava", group: "ai", title: "말차라떼 · 카사바칩 메뉴 비주얼", tags: ["ai", "brand"], thumb: "", url: "" },
-  { id: "key-image", group: "ai", title: "배달앱 대문 키 이미지 5종 리뉴얼", tags: ["ai", "marketing"], thumb: "", url: "" },
+  {
+    id: "poke-bowl",
+    group: "package",
+    title: "포케 용기 디자인",
+    tags: ["package"],
+    thumb: "images/projects/poke-bowl/thumb.jpg",
+    url: "",
+  },
+  {
+    id: "lunchbox",
+    group: "package",
+    title: "도시락 용기 디자인",
+    tags: ["package"],
+    thumb: "images/projects/lunchbox/thumb.jpg",
+    url: "",
+  },
+  {
+    id: "cup-holder",
+    group: "package",
+    title: "컵홀더 디자인",
+    tags: ["package"],
+    thumb: "images/projects/cup-holder/thumb.jpg",
+    url: "",
+  },
+  {
+    id: "frozen-veg",
+    group: "package",
+    title: "냉동야채믹스 패키지 디자인",
+    tags: ["package"],
+    thumb: "images/projects/frozen-veg/thumb.jpg",
+    url: "",
+  },
 
   /* ----- 웹 기획 · 개발 ----- */
-  { id: "qr-event", group: "web", title: "오픈 매장 QR 이벤트", tags: ["web", "brand"], thumb: "", url: "" },
-  { id: "poke-game", group: "web", title: "포케 게임 제작", tags: ["web"], thumb: "", url: "" },
+  {
+    id: "qr-event",
+    group: "web",
+    title: "오픈 매장 QR 이벤트",
+    tags: ["web", "brand"],
+    thumb: "images/projects/qr-event/thumb.jpg",
+    url: "",
+  },
+  {
+    id: "poke-game",
+    group: "web",
+    title: "나만의 포케 만들기",
+    tags: ["web"],
+    thumb: "images/projects/poke-game/thumb.jpg",
+    url: "",
+  },
 
   /* ----- UX/UI · 앱 ----- */
-  { id: "remipa", group: "uxui", title: "레미파 앱 기획부터 출시까지", tags: ["uxui"], thumb: "", url: "" },
-  { id: "peaktime", group: "uxui", title: "피크타임 UX/UI 및 프론트엔드 개발", tags: ["uxui"], thumb: "", url: "", award: true },
-  { id: "app-redesign", group: "uxui", title: "기존 앱 UX/UI 리디자인", tags: ["uxui"], thumb: "", url: "" },
+  {
+    id: "remipa",
+    group: "uxui",
+    title: "레미파 앱 기획부터 출시까지",
+    tags: ["uxui"],
+    thumb: "images/projects/remipa/thumb.jpg",
+    url: "",
+  },
+  {
+    id: "peaktime",
+    group: "uxui",
+    title: "피크타임",
+    tags: ["uxui"],
+    thumb: "images/projects/peaktime/thumb.jpg",
+    url: "",
+    award: true,
+  },
+  {
+    id: "lumina",
+    group: "uxui",
+    title: "Lumina",
+    tags: ["uxui"],
+    thumb: "images/projects/lumina/thumb.jpg",
+    url: "",
+  },
+  {
+    id: "app-redesign",
+    group: "uxui",
+    title: "기존 앱 UX/UI 리디자인",
+    tags: ["uxui"],
+    thumb: "images/projects/app-redesign/thumb.jpg",
+    url: "",
+  },
 
   /* ----- 마케팅 ----- */
-  { id: "ads", group: "marketing", title: "Meta · 네이버 · 당근 광고 운영", tags: ["marketing"], thumb: "", url: "" },
+  {
+    id: "ads",
+    group: "marketing",
+    title: "Meta · 네이버 · 당근 광고 운영",
+    tags: ["marketing"],
+    thumb: "images/projects/ads/thumb.jpg",
+    url: "",
+  },
 ];

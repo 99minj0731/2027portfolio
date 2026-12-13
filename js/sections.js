@@ -46,6 +46,7 @@
 
       const block = document.createElement("div");
       block.className = "projects__group";
+      if (g.key) block.id = `g-${g.key}`; // 사이드바 카테고리 버튼이 이동할 위치
       if (g.name) {
         const h = document.createElement("h3");
         h.className = "projects__group-name";
@@ -69,6 +70,8 @@
           img.src = p.thumb;
           img.alt = "";
           img.loading = "lazy";
+          // 파일이 아직 없으면 자리표시로
+          img.addEventListener("error", () => { thumb.textContent = "이미지 준비 중"; });
           thumb.appendChild(img);
         } else {
           thumb.textContent = "이미지 준비 중";

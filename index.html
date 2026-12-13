@@ -100,7 +100,7 @@
             /></svg
           ><span class="sb__label">처음으로</span></a
         >
-        <a href="#about" class="sb__item" data-go="about" data-tip="자기소개"
+        <a href="#about" class="sb__item" data-go="about" data-tip="성장과정"
           ><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <path
               d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0"
@@ -110,7 +110,7 @@
               stroke-linecap="round"
               stroke-linejoin="round"
             /></svg
-          ><span class="sb__label">자기소개</span></a
+          ><span class="sb__label">성장과정</span></a
         >
         <a href="#skills" class="sb__item" data-go="skills" data-tip="스킬"
           ><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -156,6 +156,20 @@
             /></svg
           ><span class="sb__label">프로젝트</span></a
         >
+        <!-- 카테고리 바로가기: 누르면 오른쪽 화면이 그 묶음으로 이동 (js/sidebar.js) -->
+        <div class="sb__cats" id="sbCats"></div>
+        <a href="#contact" class="sb__item" data-go="contact" data-tip="연락처"
+          ><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path
+              d="M4 6h16v12H4zM4 7l8 6 8-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          ><span class="sb__label">연락처</span></a
+        >
       </nav>
 
       <!-- 프로젝트 목록: js/projects-data.js 에서 수정 -->
@@ -174,18 +188,8 @@
           /></span>
           <span class="sb__label">김민정</span>
         </div>
-        <!-- 이메일 주소는 href="mailto:주소" 로 바꿔주세요 -->
-        <a href="#" class="sb__icon-btn sb__hide-collapsed" aria-label="이메일"
-          ><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path
-              d="M4 6h16v12H4zM4 7l8 6 8-6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            /></svg
-        ></a>
+        <!-- 이메일 · GitHub 아이콘: js/contact-data.js 에서 주소 입력 -->
+        <div class="sb__links sb__hide-collapsed" id="sbLinks"></div>
       </div>
     </aside>
 
@@ -317,6 +321,15 @@
           <div class="projects__grid" id="projectGrid"></div>
         </div>
       </section>
+
+      <!-- ===== 연락처 (마지막 화면). 주소: js/contact-data.js ===== -->
+      <section class="contact" id="contact">
+        <div class="sec-head">
+          <p class="sec-head__eyebrow">Contact</p>
+          <!-- <h2 class="sec-head__title">함께 조각을 맞춰볼까요?</h2> -->
+        </div>
+        <div class="contact__list" id="contactList"></div>
+      </section>
     </main>
 
     <script src="js/hero.js"></script>
@@ -327,6 +340,8 @@
     <script src="js/projects-data.js"></script>
     <script src="js/certs-data.js"></script>
     <script src="js/sections.js"></script>
+    <script src="js/contact-data.js"></script>
+    <script src="js/contact.js"></script>
     <script src="js/sidebar.js"></script>
   </body>
 </html>
