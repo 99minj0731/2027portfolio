@@ -40,7 +40,6 @@ const SKILL_GROUPS = [
       { name: "Tailwind", img: "tailwind.png" },
       { name: "Flutter", img: "flutter.png" },
       { name: "Android Studio", img: "android.png" },
-      { name: "GitHub", img: "git.png" },
     ],
   },
   {
@@ -48,6 +47,8 @@ const SKILL_GROUPS = [
     items: [
       { name: "Jira", img: "jira.png" },
       { name: "Notion", img: "notion.png" },
+      { name: "GitHub", img: "git.png" },
+
       { name: "ChatGPT", img: "gpt.png" },
       { name: "Claude", img: "claude.png" },
       { name: "Flow", img: "flow.png" },

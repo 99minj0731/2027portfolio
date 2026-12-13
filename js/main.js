@@ -224,6 +224,8 @@
 
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onResize);
+  // 사이드바를 접고 펼 때처럼 화면 크기는 그대로인데 갤러리 폭만 바뀌는 경우
+  if ("ResizeObserver" in window) new ResizeObserver(() => onResize()).observe(track);
 
   measure();
   updateReveal();

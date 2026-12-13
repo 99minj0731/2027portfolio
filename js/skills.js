@@ -37,10 +37,5 @@
     list.appendChild(row);
   });
 
-  // 화면에 고정되면(.is-in) 나타남, 위로 되돌아가면 다시 숨김
-  function update() {
-    section.classList.toggle("is-in", section.getBoundingClientRect().top <= 1);
-  }
-  window.addEventListener("scroll", update, { passive: true });
-  update();
+  // 나타남/사라짐(.is-in, 퇴장 페이드)은 js/sections.js 에서 처리
 })();
