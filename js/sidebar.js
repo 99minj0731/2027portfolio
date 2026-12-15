@@ -199,6 +199,19 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", () => { if (!isMobile()) closeMobile(); });
   onScroll();
+  // 상세 페이지에서 "프로젝트 목록"으로 돌아오면 (index.html#project-아이디) 그 카드 위치로
+  const back = location.hash.match(/^#project-(.+)$/);
+  const backCard = back && document.getElementById(`p-${back[1]}`);
+  if (backCard) {
+    history.replaceState(null, "", location.pathname + location.search);
+    window.addEventListener("load", () => {
+      window.scrollTo(0, projectScrollTop(backCard, 120));
+      onScroll(); // 사이드바가 펼쳐지며 카드 배치가 바뀌므로 한 번 더 맞춤
+      const settle = () => window.scrollTo(0, projectScrollTop(backCard, 120));
+      settle();
+      setTimeout(settle, 400);
+    });
+  }
   // 첫 로드 때는 접힘 애니메이션 없이 바로 적용
   requestAnimationFrame(() => body.classList.add("sb-ready"));
 })();

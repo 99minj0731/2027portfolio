@@ -43,7 +43,7 @@ const PROJECTS = [
     title: "신메뉴 영프파 런칭",
     tags: ["AI", "Poster design", "Photography", "Copywriting"],
     thumb: "images/projects/young-launch/thumb.jpg",
-    url: "",
+    url: "projects/young-launch.html",
   },
   {
     id: "matcha-cassava",
