@@ -8,6 +8,7 @@
 }
 
 :root {
+  --chapter-hold: 1; /* 각 챕터 첫 화면이 머무는 스크롤 길이 (1 = 화면 높이 1개, 클수록 오래 머묾) */
   --sb-w: 280px; /* 사이드바 펼친 폭 */
   --sb-w-min: 72px; /* 사이드바 접힌 폭 */
   --sb: var(--sb-w); /* 지금 사이드바 폭 */
@@ -795,7 +796,7 @@ a {
    ========================================================= */
 .skills {
   position: relative;
-  height: 220vh; /* 고정 1화면 + 머무름 0.5 + 퇴장 0.7 */
+  height: calc(170vh + var(--chapter-hold) * 100vh); /* 고정 1화면 + 퇴장 0.7 + 머무름 */
   /* ABOUT 의 마지막 한 화면과 겹치게 → 밑에서 밀려 올라오지 않고 제자리에서 등장 */
   margin-top: -100vh;
 }
@@ -1398,7 +1399,7 @@ body.sb-collapsed .sb__bottom {
    ========================================================= */
 .certs {
   position: relative;
-  height: 220vh;
+  height: calc(170vh + var(--chapter-hold) * 100vh);
   margin-top: -100vh; /* SKILLS 의 마지막 화면과 겹쳐서 제자리 등장 */
 }
 .certs__sticky {
@@ -1479,7 +1480,15 @@ body.sb-collapsed .sb__bottom {
   min-height: 100vh;
   padding: 0 24px 120px;
 }
+.projects::after {
+  /* 이 길이만큼 첫 화면이 고정된 뒤 카드 목록이 스크롤됨 */
+  content: "";
+  display: block;
+  height: calc(var(--chapter-hold) * 100vh);
+}
 .projects__inner {
+  position: sticky;
+  top: 0;
   display: flex;
   flex-direction: column;
   align-items: center;

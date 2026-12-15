@@ -28,6 +28,15 @@
   const CHEVRON =
     '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+  // 프로젝트 섹션은 첫 화면이 잠시 고정되므로, 고정이 풀린 뒤를 기준으로 이동할 위치를 계산
+  const projectsSec = document.getElementById("projects");
+  function projectScrollTop(el, gap) {
+    const inner = projectsSec.firstElementChild;
+    const hold = parseFloat(getComputedStyle(projectsSec, "::after").height) || 0;
+    const inside = el.getBoundingClientRect().top - inner.getBoundingClientRect().top;
+    return projectsSec.offsetTop + hold + inside - gap;
+  }
+
   const items = [];
   const groups = [];
   const catBox = document.getElementById("sbCats");
@@ -46,7 +55,7 @@
         e.preventDefault();
         const t = document.getElementById(`g-${g.key}`);
         if (!t) return;
-        window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 40, behavior: "smooth" });
+        window.scrollTo({ top: projectScrollTop(t, 40), behavior: "smooth" });
         closeMobile();
       });
       catBox.appendChild(c);
@@ -81,7 +90,7 @@
           e.preventDefault();
           const card = document.getElementById(`p-${p.id}`);
           if (!card) return;
-          window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 120, behavior: "smooth" });
+          window.scrollTo({ top: projectScrollTop(card, 120), behavior: "smooth" });
           card.classList.remove("is-flash");
           void card.offsetWidth;
           card.classList.add("is-flash");

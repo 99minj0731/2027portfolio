@@ -18,6 +18,9 @@
 
   /* ---------- 조절 가능한 값 ---------- */
   const SCROLL_PER_IMAGE = 0.45; // 사진 1장 넘기는 데 필요한 스크롤 (화면 높이 배수)
+  // 첫 사진에서 머무는 스크롤 (화면 높이 배수) — css/style.css 맨 위 --chapter-hold 에서 조절
+  const holdValue = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--chapter-hold"));
+  const START_PAUSE = Number.isFinite(holdValue) ? holdValue : 1;
   const END_PAUSE = 0.3;          // 마지막 사진에서 잠시 머무는 스크롤 (화면 높이 배수)
   const EXIT_LEN = 0.7;           // ABOUT 이 사라지는 데 쓰는 스크롤 (화면 높이 배수) → 이후 SKILLS
   const GAP = 28;                 // 사진 사이 간격(px)
@@ -70,7 +73,7 @@
 
   function measure() {
     const vh = window.innerHeight;
-    section.style.height = `${vh + (N - 1) * vh * SCROLL_PER_IMAGE + vh * (END_PAUSE + EXIT_LEN)}px`;
+    section.style.height = `${vh + (N - 1) * vh * SCROLL_PER_IMAGE + vh * (START_PAUSE + END_PAUSE + EXIT_LEN)}px`;
     stageW = track.clientWidth;
     stageH = track.clientHeight;
     largeH = Math.max(140, Math.min(stageW * PHOTO_HEIGHT, stageH * 0.9, 560));
@@ -79,8 +82,9 @@
   /* ---------- 스크롤 → 진행도 ---------- */
   function targetIndex() {
     const rect = section.getBoundingClientRect();
-    const total = section.offsetHeight - window.innerHeight - window.innerHeight * (END_PAUSE + EXIT_LEN);
-    const p = Math.min(Math.max(-rect.top / total, 0), 1);
+    const vh = window.innerHeight;
+    const total = section.offsetHeight - vh - vh * (START_PAUSE + END_PAUSE + EXIT_LEN);
+    const p = Math.min(Math.max((-rect.top - vh * START_PAUSE) / total, 0), 1);
     return p * (N - 1);
   }
 
