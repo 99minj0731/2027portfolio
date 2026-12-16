@@ -43,6 +43,7 @@ a {
   color: inherit;
 }
 a:focus-visible,
+.pj-top:focus-visible,
 .pj-phones:focus-visible,
 .pj-strip:focus-visible {
   outline: 3px solid var(--p-accent);
@@ -86,9 +87,9 @@ h3 {
   padding-top: var(--space);
 }
 
-/* 상단 버튼 */
+/* 왼쪽 위 이전 버튼 (항상 고정) */
 .pj-nav {
-  position: absolute;
+  position: fixed;
   top: 18px;
   left: 18px;
   z-index: 10;
@@ -107,6 +108,28 @@ h3 {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
 }
 .pj-nav__pill:hover {
+  background: #fff;
+}
+
+/* 오른쪽 아래 맨 위로 버튼 (항상 고정, js/project.js 가 만듦) */
+.pj-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #222;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+}
+.pj-top:hover {
   background: #fff;
 }
 
@@ -393,6 +416,23 @@ figcaption {
   }
 }
 @media (max-width: 760px) {
+  /* 좁은 화면에서는 글을 가리지 않게 화살표만 */
+  .pj-nav {
+    top: 12px;
+    left: 12px;
+  }
+  .pj-nav__pill {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+  }
+  .pj-top {
+    right: 12px;
+    bottom: 12px;
+  }
   .pj-phones {
     justify-content: flex-start;
     overflow-x: auto;
