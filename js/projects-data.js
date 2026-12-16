@@ -101,7 +101,7 @@ const PROJECTS = [
     title: "냉동야채믹스 패키지 디자인",
     tags: ["package"],
     thumb: "images/projects/frozen-veg/thumb.jpg",
-    url: "",
+    url: "projects/frozen-veg.html",
   },
 
   /* ----- 웹 기획 · 개발 ----- */

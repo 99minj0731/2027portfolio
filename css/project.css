@@ -168,6 +168,12 @@ h3 {
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
 }
 
+/* 배경이 투명한 목업: 네모 그림자 대신 모양을 따라가는 그림자 */
+.pj-hero__img--cut {
+  box-shadow: none;
+  filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.28));
+}
+
 /* 기본 정보 */
 .pj-facts {
   display: grid;
@@ -386,6 +392,12 @@ figcaption {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: 50% 52%;
+}
+
+/* 전개도처럼 가로로 긴 이미지 */
+.pj-sheet img {
+  width: 100%;
+  border: 1px solid #e3e3e6;
 }
 
 /* 결과 */
