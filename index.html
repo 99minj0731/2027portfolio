@@ -8,7 +8,7 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
     />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=d54d0feb" />
   </head>
   <body>
     <!-- ===== 페이지 전체 고정 배경 (보라색 그라데이션, 스크롤해도 유지) ===== -->
@@ -258,6 +258,35 @@
               </span>
             </form>
           </div>
+
+          <!-- 스크롤 안내 (마우스 모양) -->
+          <button
+            type="button"
+            class="scroll-cue"
+            id="scrollCue"
+            aria-label="아래로 스크롤"
+          >
+            <span class="scroll-cue__in" aria-hidden="true">
+              <span class="scroll-cue__mouse"
+                ><span class="scroll-cue__wheel"></span
+              ></span>
+              <svg
+                class="scroll-cue__arrow"
+                viewBox="0 0 24 12"
+                width="40"
+                height="20"
+              >
+                <path
+                  d="M4 2l8 8 8-8"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </button>
         </div>
       </section>
 
@@ -332,7 +361,7 @@
       </section>
     </main>
 
-    <script src="js/hero.js"></script>
+    <script src="js/hero.js?v=87a5bb5c"></script>
     <script src="js/about-data.js"></script>
     <script src="js/main.js"></script>
     <script src="js/skills-data.js"></script>

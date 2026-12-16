@@ -12,6 +12,7 @@
   const SEARCH_HINT = "스크롤을 내려주세요"; // 레고가 자리 잡은 뒤 검색창 안내 문구
   const HINT_INTERVAL = 2000;     // 검색창 문구가 번갈아 바뀌는 간격(ms)
   const HINT_FADE = 450;          // 문구 페이드아웃 시간(ms) — css 의 .search__input::placeholder transition 과 맞춤
+  const CUE_OUT = [0.03, 0.2];     // 스크롤 진행도 구간: 마우스 모양 스크롤 안내 퇴장
   const UI_OUT = [0.4, 0.92];      // 스크롤 진행도 구간: 문구·검색창·레고 퇴장
 
   /* 레고 이미지 (images/legos 폴더) */
@@ -53,6 +54,7 @@
   const layer = document.getElementById("legoLayer");
   const legoMain = document.getElementById("legoMain");
   const legoMainBrick = document.getElementById("legoMainBrick");
+  const cue = document.getElementById("scrollCue");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function legoImg(file) {
@@ -78,6 +80,7 @@
 
     headline.classList.add("is-swapped");
     legoMain.classList.add("is-pop");
+    cue.classList.add("is-on");
 
     // 출발점: 파란 레고의 중심 (lego-layer 기준 좌표)
     const L = layer.getBoundingClientRect();
@@ -201,6 +204,12 @@
     el.style.pointerEvents = visible < 0.2 ? "none" : "";
   }
 
+  // 스크롤 안내를 누르면 다음 화면(ABOUT)으로
+  cue.addEventListener("click", () => {
+    const about = document.getElementById("about");
+    window.scrollTo({ top: about.offsetTop + 2, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+
   let raf = 0;
   function update() {
     raf = 0;
@@ -214,6 +223,9 @@
     }
 
     const uiOut = seg(p, UI_OUT);
+    const cueOut = seg(p, CUE_OUT);
+    cue.style.opacity = (1 - cueOut).toFixed(3);
+    cue.style.visibility = cueOut === 1 ? "hidden" : "";
 
     fade(headline, 1 - uiOut, -30);
     fade(search, 1 - uiOut, -40, 1 - 0.06 * uiOut);
