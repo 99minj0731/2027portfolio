@@ -56,10 +56,10 @@ const PROJECTS = [
   {
     id: "key-image",
     group: "brand",
-    title: "배달앱 대문 키 이미지 5종 리뉴얼",
+    title: "네이버 대문 키 이미지 4종 리뉴얼",
     tags: ["ai", "branding"],
     thumb: "images/projects/key-image/thumb.jpg",
-    url: "",
+    url: "projects/key-image.html",
   },
   {
     id: "brand-etc",

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>네이버 대문 키 이미지</title>
+    <meta
+      name="description"
+      content="영칼로리포케 전 매장의 네이버 대문 사진을 메뉴가 먼저 보이는 키 이미지 4종으로 바꾼 프로젝트"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link rel="stylesheet" href="../css/project.css?v=3383ee33" />
+    <!-- 이 프로젝트의 색 (키 이미지에서 가져온 색) -->
+    <style>
+      :root {
+        --p-accent: #f26a1b;
+        --p-accent-text: #b5450a;
+        --p-dark: #0c3a3a; /* AI 작업 과정 배경 */
+        --p-hero: linear-gradient(
+          120deg,
+          #062424 0%,
+          #0c3a3a 55%,
+          #17615c 100%
+        );
+      }
+    </style>
+  </head>
+  <body>
+    <header class="pj-nav">
+      <a href="../index.html#project-key-image" class="pj-nav__pill">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path
+            d="M15 5l-7 7 7 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        프로젝트 목록
+      </a>
+    </header>
+
+    <main>
+      <!-- ===== 첫 화면 ===== -->
+      <section class="pj-hero">
+        <div class="pj-hero__inner">
+          <div class="pj-hero__text">
+            <p class="pj-hero__client">검색하면 메뉴 먼저 보이도록</p>
+            <h1>네이버<br />대문 이미지</h1>
+            <p class="pj-hero__lede">
+              영칼로리포케의 대문 사진 교체를 위해<br />
+              AI를 활용해 푸드 키 이미지 4종을 제작했습니다.
+            </p>
+          </div>
+          <img
+            class="pj-hero__img"
+            src="../images/projects/key-image/web/img-1.jpg"
+            width="807"
+            height="604"
+            alt="오렌지와 그린 배경에 포케 세 그릇과 운동 소품을 배치한 키 이미지"
+          />
+        </div>
+      </section>
+
+      <!-- ===== 기본 정보 ===== -->
+      <section class="pj-wrap">
+        <dl class="pj-facts">
+          <div>
+            <dt>기간</dt>
+            <dd>2026.09</dd>
+          </div>
+          <div>
+            <dt>사용 툴</dt>
+            <dd>ChatGPT · Claude · Photoshop</dd>
+          </div>
+          <div>
+            <dt>역할</dt>
+            <dd>비주얼 기획 · 프롬프트 작성 · AI 이미지 제작 · 리터칭</dd>
+          </div>
+          <div>
+            <dt>적용</dt>
+            <dd>전 매장 네이버 대문 사진 · 배달 플랫폼 메인 사진</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ===== 문제와 변화: 검색 결과 ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"무엇을 파는 곳인지 보이지 않던 대문 사진"</h2>
+          <div class="pj-text">
+            <p>
+              기존 대문 사진은 어두운 매장 사진 위에 문구가 겹쳐 있었습니다.<br />
+              검색 결과의 작은 화면에서는 문구가 잘려 읽기 어려웠고, 어떤 메뉴를
+              파는지도 알 수 없었습니다.
+            </p>
+            <p>
+              고객이 브랜드를 처음 만나는 곳인 만큼, 문구 대신 음식이 먼저
+              보이도록 이미지 교체를 제안했습니다.
+            </p>
+          </div>
+        </div>
+        <div
+          class="pj-phones pj-phones--same"
+          tabindex="0"
+          role="group"
+          aria-label="네이버 검색 결과 전후 비교"
+        >
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/key-image/web/naver-search-before.jpg"
+              width="434"
+              height="944"
+              alt="교체 전 네이버 검색 결과. 어두운 사진 위 문구가 잘려 보인다"
+            />
+            <figcaption>교체 전 검색 결과</figcaption>
+          </figure>
+          <figure>
+            <img
+              class="pj-mockup"
+              loading="lazy"
+              src="../images/projects/key-image/web/naver-search-after.png"
+              width="932"
+              height="1898"
+              alt="교체 후 네이버 검색 결과. 매장마다 포케 사진이 보인다"
+            />
+            <figcaption>교체 후 검색 결과</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== 키 이미지 4종 ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"역할이 다른 네 장의 키 이미지"</h2>
+          <div class="pj-text">
+            <p>
+              네 장 모두 여러 메뉴를 함께 담되, 각 이미지마다 강조하는 메뉴와
+              전달하는 메시지에 차이를 두었습니다.<br />
+              브랜드의 첫인상에서 메뉴 선택까지 자연스럽게 이어지도록
+              구성했습니다.
+            </p>
+          </div>
+        </div>
+        <div class="pj-pair pj-pair--roles">
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/key-image/web/img-1.jpg"
+              width="807"
+              height="604"
+              alt="오렌지와 그린 매트 위에 포케 세 그릇과 아령, 줄넘기, 물병을 놓은 이미지"
+            />
+            <figcaption>
+              <strong>건강하고 에너지 넘치게</strong>
+              오렌지와 그린 컬러, 운동 소품으로 활동적인 영칼로리포케만의
+              라이프스타일을 표현했습니다.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/key-image/web/img-2.jpg"
+              width="784"
+              height="588"
+              alt="짙은 그린 배경에 토핑이 다른 포케 세 그릇을 크게 배치한 이미지"
+            />
+            <figcaption>
+              <strong>푸짐하게</strong>
+              포케를 크게 배치해 단백질과 채소, 소스의 질감이 눈에 들어오게
+              했습니다.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/key-image/web/img-3.jpg"
+              width="785"
+              height="588"
+              alt="옐로 배경의 테이블에서 여러 사람이 포케를 함께 먹는 이미지"
+            />
+            <figcaption>
+              <strong>생동감 있게</strong>
+              손과 식기, 소스를 더해 여러 사람이 함께 식사하는 장면을
+              제작했습니다.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/key-image/web/img-4.jpg"
+              width="785"
+              height="588"
+              alt="짙은 그린 배경에 도시락 용기를 반복해 배열한 이미지"
+            />
+            <figcaption>
+              <strong>다양하게</strong>
+              용기를 반복해 배열하고 짙은 그린 배경으로 정돈해 메뉴의 다양성을
+              보여줬습니다.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== AI 작업 과정 ===== -->
+      <section class="pj-band pj-band--dark">
+        <div class="pj-wrap pj-idea">
+          <div class="pj-text">
+            <h2>"AI 이미지"</h2>
+            <p>
+              실제 판매 메뉴로 장면을 기획하고, AI로 생성한 뒤 포토샵을 활용해
+              보정했습니다.
+            </p>
+          </div>
+          <ol class="pj-roles pj-steps">
+            <li>
+              <strong>1. 장면 기획</strong>
+              <p>
+                배경과 소품, 구도, 자연광과 그림자까지 구체적으로 설정했습니다.
+              </p>
+            </li>
+            <li>
+              <strong>2. 이미지 생성</strong>
+              <p>
+                Claude로 프롬프트를 다듬고, ChatGPT로 이미지를 생성했습니다.
+              </p>
+            </li>
+            <li>
+              <strong>3. 리터칭</strong>
+              <p>포토샵으로 색감과 음식의 디테일, 그림자를 보정했습니다.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===== 결과 ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"전 매장의 첫인상을 하나로"</h2>
+          <div class="pj-text">
+            <p>
+              영칼로리포케 전 매장의 네이버 대문 사진을 새 이미지로
+              교체했습니다.<br />
+              배달의민족에서도 첫 번째 이미지를 대문 사진으로 사용해, 어디에서
+              검색해도 같은 인상으로 만날 수 있도록했습니다.
+            </p>
+          </div>
+        </div>
+        <div
+          class="pj-phones pj-phones--same"
+          tabindex="0"
+          role="group"
+          aria-label="네이버 매장 페이지 전후 비교"
+        >
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/key-image/web/naver-store-before.jpg"
+              width="438"
+              height="944"
+              alt="교체 전 네이버 매장 페이지"
+            />
+            <figcaption>교체 전 매장 페이지</figcaption>
+          </figure>
+          <figure>
+            <img
+              class="pj-mockup"
+              loading="lazy"
+              src="../images/projects/key-image/web/naver-store-after.png"
+              width="932"
+              height="1898"
+              alt="교체 후 네이버 매장 페이지"
+            />
+            <figcaption>교체 후 매장 페이지</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pj-wrap pj-foot">
+      <a href="../index.html#project-key-image">프로젝트 목록으로 돌아가기</a>
+    </footer>
+    <script src="../js/project.js?v=3383ee33"></script>
+  </body>
+</html>

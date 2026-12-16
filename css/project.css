@@ -310,6 +310,16 @@ figcaption {
   font-size: 15px;
   color: #6a6a70;
 }
+/* 이미지마다 역할을 설명하는 2칸 배열 */
+.pj-pair--roles {
+  row-gap: clamp(40px, 5vw, 64px);
+}
+.pj-pair--roles figcaption strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: clamp(20px, 2vw, 24px);
+  color: #1b1b1d;
+}
 .pj-band figcaption {
   color: inherit;
 }
@@ -335,6 +345,23 @@ figcaption {
   width: 100%;
   border: 1px solid #d9d9de;
   border-radius: 28px;
+}
+/* 목업에 넣은 이미지는 원본 그대로 */
+.pj-phones .pj-mockup {
+  border: 0;
+  border-radius: 0;
+}
+/* 전후 비교: 두 이미지의 높이를 똑같이 */
+.pj-phones--same {
+  --phone-h: 600px;
+}
+.pj-phones--same figure {
+  flex: none;
+}
+.pj-phones--same img {
+  width: auto;
+  max-width: none;
+  height: var(--phone-h);
 }
 .pj-trio {
   display: grid;
@@ -442,8 +469,15 @@ figcaption {
     flex: 0 0 72%;
     scroll-snap-align: start;
   }
+  .pj-phones--same {
+    --phone-h: 540px;
+  }
+  .pj-phones--same figure {
+    flex: none;
+  }
   .pj-hero__inner,
   .pj-roles,
+  .pj-pair--roles,
   .pj-pair--tray {
     grid-template-columns: 1fr;
   }
