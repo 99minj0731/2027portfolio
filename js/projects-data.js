@@ -64,10 +64,10 @@ const PROJECTS = [
   {
     id: "brand-etc",
     group: "brand",
-    title: "메뉴판 · 배너 · 전단지 모음",
+    title: "영칼로리포케 시즌 프로모션",
     tags: ["AI", "brand"],
     thumb: "images/projects/brand-etc/thumb.jpg",
-    url: "",
+    url: "projects/brand-etc.html",
   },
 
   /* ----- 패키지 디자인 ----- */
