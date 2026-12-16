@@ -51,7 +51,7 @@ const PROJECTS = [
     title: "말차라떼 · 카사바칩 메뉴 비주얼",
     tags: ["ai", "Poster design", "Copywriting"],
     thumb: "images/projects/matcha-cassava/thumb.jpg",
-    url: "",
+    url: "projects/matcha-cassava.html",
   },
   {
     id: "key-image",

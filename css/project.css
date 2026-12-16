@@ -53,13 +53,15 @@ h2,
 h3,
 p,
 ul,
+ol,
 dl,
 dd,
 figure {
   margin: 0;
   padding: 0;
 }
-ul {
+ul,
+ol {
   list-style: none;
 }
 h2 {
@@ -214,6 +216,17 @@ h3 {
   letter-spacing: -0.02em;
 }
 
+.pj-roles--below {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+/* 어두운 구간 안의 작업 순서 */
+.pj-steps {
+  width: 100%;
+}
+.pj-steps li {
+  border-top-color: rgba(255, 255, 255, 0.55);
+}
+
 /* 색이 깔린 구간 */
 .pj-band {
   margin-top: var(--space);
@@ -247,6 +260,23 @@ h3 {
 .pj-pair--tray {
   grid-template-columns: 1fr 1.7fr;
   align-items: end;
+}
+/* 세로 포스터 두 장 비교 */
+.pj-pair--poster {
+  max-width: 960px;
+  margin-inline: auto;
+}
+/* 정사각 + 4:3 이미지를 같은 높이로 */
+.pj-pair--platform {
+  grid-template-columns: 3fr 4fr;
+}
+/* 검은 배경 이미지를 어두운 구간에 자연스럽게 */
+.pj-cutout {
+  mix-blend-mode: lighten;
+}
+.pj-single {
+  width: min(100%, 560px);
+  margin-inline: auto;
 }
 .pj-pair img {
   width: 100%;
