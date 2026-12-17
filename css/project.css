@@ -277,6 +277,7 @@ h3 {
 }
 .pj-idea__img {
   width: min(100%, 460px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
 }
 
 /* 이미지 */
@@ -400,6 +401,36 @@ figcaption {
   border: 1px solid #e3e3e6;
 }
 
+/* 비율이 다른 디자인 여러 장: 같은 크기의 칸 안에 원본 그대로 */
+.pj-boards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+.pj-boards img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  padding: 18px;
+  background: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.pj-boards figcaption strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 18px;
+  color: #1b1b1d;
+}
+
+/* 실제 페이지로 가는 링크 */
+.pj-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--p-accent-text);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
 /* 결과 */
 .pj-bars {
   display: grid;
@@ -513,7 +544,8 @@ figcaption {
     width: 84%;
     scroll-snap-align: start;
   }
-  .pj-trio {
+  .pj-trio,
+  .pj-boards {
     grid-template-columns: 1fr;
   }
   .pj-wide img {

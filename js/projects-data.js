@@ -108,10 +108,10 @@ const PROJECTS = [
   {
     id: "qr-event",
     group: "web",
-    title: "오픈 매장 QR 이벤트",
+    title: "지역별 오픈 현수막 · QR 이벤트 페이지",
     tags: ["web", "brand"],
     thumb: "images/projects/qr-event/thumb.jpg",
-    url: "",
+    url: "projects/qr-event.html",
   },
   {
     id: "poke-game",

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>지역별 오픈 현수막 · QR 이벤트 페이지</title>
+    <meta
+      name="description"
+      content="영칼로리포케 신규 매장의 지역별 오픈 현수막과 직접 코딩한 QR 이벤트 페이지"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link rel="stylesheet" href="../css/project.css?v=40de6e0b" />
+    <!-- 이 프로젝트의 색 (판교점 QR 페이지에서 가져온 색) -->
+    <style>
+      :root {
+        --p-accent: #3ee63e;
+        --p-accent-text: #1f8a2a;
+        --p-dark: #211a18; /* 판교점 구간 배경 */
+        --p-hero: linear-gradient(
+          140deg,
+          #2b211e 0%,
+          #1a1413 60%,
+          #0f1a10 100%
+        );
+      }
+      .pj-hero__client {
+        color: var(--p-accent);
+      }
+      /* 결과 숫자를 크게 */
+      .pj-result {
+        margin-top: clamp(56px, 7vw, 96px);
+      }
+      .pj-result span {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .pj-result strong {
+        font-size: clamp(36px, 4.6vw, 60px);
+        color: var(--p-accent);
+      }
+      .pj-after {
+        margin: clamp(80px, 10vw, 128px) 0 0;
+      }
+      @media (max-width: 760px) {
+        .pj-result {
+          grid-template-columns: 1fr 1fr;
+          gap: 32px 20px;
+        }
+      }
+      .pj-band--dark .pj-link {
+        color: var(--p-accent);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="pj-nav">
+      <a href="../index.html#project-qr-event" class="pj-nav__pill">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path
+            d="M15 5l-7 7 7 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        프로젝트 목록
+      </a>
+    </header>
+
+    <main>
+      <!-- ===== 첫 화면 ===== -->
+      <section class="pj-hero">
+        <div class="pj-hero__inner">
+          <div class="pj-hero__text">
+            <p class="pj-hero__client">if (scanQR) { event.open(); }</p>
+            <h1>오픈 현수막<br />QR 이벤트</h1>
+            <p class="pj-hero__lede">
+              오픈 매장의 현수막을 통해 호기심을 유발하고<br />
+              자세한 이벤트는 QR로 열리는 페이지에 담았습니다.
+            </p>
+          </div>
+          <img
+            class="pj-hero__img"
+            src="../images/projects/qr-event/web/pangyo.jpg"
+            width="750"
+            height="525"
+            alt="코드 문장과 QR 코드로 구성한 판교점 오픈 현수막"
+          />
+        </div>
+      </section>
+
+      <!-- ===== 기본 정보 ===== -->
+      <section class="pj-wrap">
+        <dl class="pj-facts">
+          <div>
+            <dt>기간</dt>
+            <dd>
+              2026.09 ~ <br />
+              (매장별 약 1일)
+            </dd>
+          </div>
+          <div>
+            <dt>사용 툴</dt>
+            <dd>
+              HTML · CSS · JavaScript<br />GitHub Pages · 네이버 QR만들기 · AI
+            </dd>
+          </div>
+          <div>
+            <dt>역할</dt>
+            <dd>기획 · 카피 · 디자인 · 웹페이지 개발</dd>
+          </div>
+          <div>
+            <dt>결과물</dt>
+            <dd>지역별 현수막 · 오픈X배너<br />QR 이벤트 페이지</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ===== 왜 QR인가 ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"현수막은 단순하게, 내용은 QR로"</h2>
+          <div class="pj-text">
+            <p>
+              현수막에 모든 정보를 담기보다, 단순하게 만들어 지나가는 사람의
+              궁금증을 끌어내고자 했습니다.<br />
+              자세한 이벤트 내용은 QR을 찍으면 열리는 페이지에 넣었습니다.
+            </p>
+            <p>
+              QR은 몇 명이 확인했는지 숫자로 알 수 있어, 홍보 효과를 직접 확인할
+              수 있다는 장점도 있었습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 지역별 현수막 ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"같은 오픈, 동네마다 다른 현수막"</h2>
+          <div class="pj-text">
+            <p>
+              같은 브랜드의 오픈 소식이지만, 매장이 있는 지역의 특징을 살려
+              디자인했습니다.
+            </p>
+          </div>
+        </div>
+        <div class="pj-boards">
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/qr-event/web/pangyo.jpg"
+              width="750"
+              height="525"
+              alt="코드 문장과 QR 코드로 구성한 판교점 현수막"
+            />
+            <figcaption>
+              <strong>판교점</strong>IT 회사가 많은 지역적 특성을 살려 <br />
+              오픈 소식을 코드형식으로 디자인했습니다.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/qr-event/web/ulsan.jpg"
+              width="525"
+              height="525"
+              alt="파도와 캐릭터 일러스트가 들어간 울산점 현수막"
+            />
+            <figcaption>
+              <strong>울산점</strong>바다와 브랜드 캐릭터로 울산의 지역적 특성을
+              표현했습니다.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/qr-event/web/jeju.jpg"
+              width="992"
+              height="526"
+              alt="귤 장식과 제주 사투리를 넣은 제주점 현수막"
+            />
+            <figcaption>
+              <strong>제주점</strong>제주 사투리 ‘왔수광’과 귤 장식으로 지역적
+              특성을 표현했습니다.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== 판교점 ===== -->
+      <section class="pj-band pj-band--dark">
+        <div class="pj-wrap">
+          <div class="pj-split">
+            <h2>"궁금하게 만드는 현수막"</h2>
+            <div class="pj-text">
+              <p>
+                오픈 전, 판교 매장에 코드와 QR만 담은 현수막을 걸었습니다.<br />
+                무슨 뜻인지 궁금해진 예비고객이 QR을 찍어 이벤트를 확인하도록
+                했습니다.
+              </p>
+              <p>
+                매장 앞에는 X배너를 세워, 날짜별 할인 메뉴와 가격을 지나가면서
+                바로 볼 수 있게 했습니다.
+              </p>
+            </div>
+          </div>
+          <div class="pj-phones pj-phones--same">
+            <figure>
+              <img
+                class="pj-mockup"
+                loading="lazy"
+                src="../images/projects/qr-event/web/pangyo-real.jpg"
+                width="463"
+                height="588"
+                alt="오픈 전 판교점 매장 앞에 걸린 코드 문구 현수막"
+              />
+              <figcaption>매장 앞에 걸린 현수막</figcaption>
+            </figure>
+            <figure>
+              <img
+                class="pj-mockup"
+                loading="lazy"
+                src="../images/projects/qr-event/web/x-banner.jpg"
+                width="674"
+                height="2000"
+                alt="날짜별 할인 메뉴를 담은 판교점 오픈 이벤트 X배너"
+              />
+              <figcaption>X배너</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== QR 이벤트 페이지 ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"QR을 찍으면 열리는 이벤트 페이지"</h2>
+          <div class="pj-text">
+            <p>
+              매장마다 이벤트 페이지를 기획하고 제작했습니다.<br />
+              날마다 바뀌는 할인 메뉴와 선착순 수량, 매장 위치를 확인할 수
+              있습니다.
+            </p>
+          </div>
+        </div>
+        <div class="pj-phones pj-phones--same">
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/qr-event/web/page-pangyo.jpg"
+              width="337"
+              height="747"
+              alt="판교점 오픈 이벤트 페이지 첫 화면"
+            />
+            <figcaption>
+              판교점<br />
+              <a
+                class="pj-link"
+                href="https://guo95cp.github.io/grandopen-qr/pangyo/"
+                target="_blank"
+                rel="noopener"
+                >오픈이벤트 열어 보기 ↗</a
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/qr-event/web/page-ulsan.jpg"
+              width="345"
+              height="747"
+              alt="울산점 오픈 이벤트 페이지 첫 화면"
+            />
+            <figcaption>
+              울산점<br />
+              <a
+                class="pj-link"
+                href="https://guo95cp.github.io/grandopen-qr/ulsan/"
+                target="_blank"
+                rel="noopener"
+                >오픈이벤트 열어 보기 ↗</a
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/qr-event/web/page-jeju.jpg"
+              width="345"
+              height="752"
+              alt="제주점 오픈 이벤트 페이지 첫 화면"
+            />
+            <figcaption>
+              제주점<br />
+              <a
+                class="pj-link"
+                href="https://guo95cp.github.io/grandopen-qr/jeju/"
+                target="_blank"
+                rel="noopener"
+                >오픈이벤트 열어 보기 ↗</a
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== 결과 ===== -->
+      <section class="pj-band pj-band--dark">
+        <div class="pj-wrap">
+          <div class="pj-split">
+            <h2>"오픈 이래 처음으로 매장 앞에 줄이 섰습니다"</h2>
+            <div class="pj-text">
+              <p>
+                판교점은 QR 확인이 300회를 넘었고, 3일 동안 준비한 수량이 빠른
+                시간 내에 마감됐습니다.
+              </p>
+            </div>
+          </div>
+          <div class="pj-pair pj-pair--poster">
+            <figure>
+              <img
+                loading="lazy"
+                src="../images/projects/qr-event/web/line.jpg"
+                width="721"
+                height="960"
+                alt="오픈 날 판교점 매장 앞에 줄을 선 손님들"
+              />
+              <figcaption>오픈 날 매장 앞에 선 줄</figcaption>
+            </figure>
+            <figure>
+              <img
+                loading="lazy"
+                src="../images/projects/qr-event/web/soldout.jpg"
+                width="721"
+                height="960"
+                alt="X배너 메뉴 옆에 붙인 오전 11시 마감, 오전 10시 20분 마감 안내"
+              />
+              <figcaption>X배너에 붙인 마감 안내</figcaption>
+            </figure>
+          </div>
+          <ul class="pj-roles pj-steps pj-result">
+            <li>
+              <span>QR 확인</span>
+              <strong>300회+</strong>
+              <p>네이버 QR 통계 기준</p>
+            </li>
+            <li>
+              <span>첫째 날</span>
+              <strong>1시간</strong>
+              <p>50그릇 마감</p>
+            </li>
+            <li>
+              <span>둘째 날</span>
+              <strong>20분</strong>
+              <p>50그릇 마감</p>
+            </li>
+            <li>
+              <span>셋째 날</span>
+              <strong>오픈 전</strong>
+              <p>매장 문을 열기 전 마감</p>
+            </li>
+          </ul>
+          <div class="pj-split pj-after">
+            <div class="pj-text">
+              <p>
+                판교점 이후 새로 오픈하는 매장에도 QR 현수막을 사용하고
+                있습니다.<br />
+                다만 QR을 잘 찍지 않을 것 같은 지역에서는 현수막에 할인 내용과
+                날짜를 함께 넣는 등, 매장의 특성에 맞게 조절하고 있습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pj-wrap pj-foot">
+      <a href="../index.html#project-qr-event">프로젝트 목록으로 돌아가기</a>
+    </footer>
+    <script src="../js/project.js?v=40de6e0b"></script>
+  </body>
+</html>
