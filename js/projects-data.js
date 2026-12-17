@@ -119,7 +119,7 @@ const PROJECTS = [
     title: "나만의 포케 만들기",
     tags: ["web"],
     thumb: "images/projects/poke-game/thumb.jpg",
-    url: "",
+    url: "projects/poke-game.html",
   },
 
   /* ----- UX/UI · 앱 ----- */
