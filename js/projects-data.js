@@ -137,7 +137,7 @@ const PROJECTS = [
     title: "피크타임",
     tags: ["uxui"],
     thumb: "images/projects/peaktime/thumb.jpg",
-    url: "",
+    url: "projects/peaktime.html",
     award: true,
   },
   {
