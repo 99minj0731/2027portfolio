@@ -154,7 +154,7 @@ const PROJECTS = [
     title: "기존 앱 UX/UI 리디자인",
     tags: ["uxui"],
     thumb: "images/projects/app-redesign/thumb.jpg",
-    url: "",
+    url: "projects/app-redesign.html",
   },
 
   /* ----- 마케팅 ----- */

@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>학습 앱 UX/UI 리디자인</title>
+    <meta
+      name="description"
+      content="꾸준한 공부 습관을 돕는 학습 앱 홈 화면의 UX/UI 리디자인"
+    />
+    <link rel="stylesheet" href="../css/fonts.css?v=444881f6" />
+    <link rel="stylesheet" href="../css/project.css?v=5d5b7477" />
+    <!-- 이 프로젝트의 색 (앱의 보라·파랑) -->
+    <style>
+      :root {
+        --p-accent: #5b6cf5;
+        --p-accent-text: #4b5be6;
+        --p-dark: #1e2150;
+        --p-hero: linear-gradient(135deg, #5f7cf7 0%, #7f6ff2 55%, #a77cf0 100%);
+      }
+      .pj-hero__img {
+        border-radius: 32px;
+      }
+      /* 개선 항목 */
+      .ux-num {
+        color: var(--p-accent);
+        font-weight: 800;
+        font-size: 18px;
+      }
+      .ux-title {
+        margin: 4px 0 clamp(28px, 4vw, 48px);
+      }
+      .ux-fix {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(32px, 6vw, 88px);
+        align-items: center;
+      }
+      .ux-fix__imgs {
+        display: grid;
+        justify-items: center;
+        gap: 14px;
+      }
+      .ux-fix__imgs img {
+        width: 100%;
+        border-radius: 22px;
+        box-shadow: 0 10px 32px rgba(50, 60, 140, 0.12);
+      }
+      .ux-arrow {
+        color: var(--p-accent);
+        font-size: 34px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .ux-note {
+        font-size: 17px;
+      }
+      .ux-note + .ux-note {
+        margin-top: 32px;
+      }
+      .ux-note span {
+        display: inline-block;
+        margin-bottom: 8px;
+        color: #8a8a92;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+      .ux-note--after span {
+        color: var(--p-accent);
+      }
+      .ux-note p + p {
+        margin-top: 10px;
+      }
+      .ux-wide {
+        margin-top: clamp(40px, 5vw, 64px);
+      }
+      .ux-wide img,
+      .ux-why img {
+        width: 100%;
+      }
+      .ux-why {
+        max-width: 960px;
+        margin-inline: auto;
+      }
+      .pj-section .pj-flow span {
+        color: var(--p-accent-text);
+        font-weight: 700;
+      }
+      .pj-result strong {
+        color: #b9c2ff;
+      }
+      @media (max-width: 760px) {
+        .ux-fix {
+          grid-template-columns: 1fr;
+        }
+        .ux-note {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="pj-nav">
+      <a href="../index.html#project-app-redesign" class="pj-nav__pill">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path
+            d="M15 5l-7 7 7 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        프로젝트 목록
+      </a>
+    </header>
+
+    <main>
+      <!-- ===== 첫 화면 ===== -->
+      <section class="pj-hero">
+        <div class="pj-hero__inner">
+          <div class="pj-hero__text">
+            <p class="pj-hero__client">학습 앱 UX/UI 리디자인</p>
+            <h1>나의 학습 상태를<br />한눈에</h1>
+            <p class="pj-hero__lede">
+              공부 습관을 만들고 싶어 시작한 앱을<br />
+              계속 쓰고 싶은 앱으로 다시 설계했습니다.
+            </p>
+          </div>
+          <img
+            class="pj-hero__img"
+            src="../images/projects/app-redesign/web/after.webp"
+            width="995"
+            height="2116"
+            alt="개선한 학습 앱 홈 화면"
+          />
+        </div>
+      </section>
+
+      <!-- ===== 기본 정보 ===== -->
+      <section class="pj-wrap">
+        <dl class="pj-facts">
+          <div>
+            <dt>구분</dt>
+            <dd>채용 과제 (개인 작업)</dd>
+          </div>
+          <div>
+            <dt>기간</dt>
+            <dd>3일</dd>
+          </div>
+          <div>
+            <dt>사용 툴</dt>
+            <dd>Figma</dd>
+          </div>
+          <div>
+            <dt>역할</dt>
+            <dd>문제 분석 · UX 설계 · UI 디자인</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ===== 목적과 문제 ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"공부 습관을 만들러 왔는데, 앱을 안 열게 돼요"</h2>
+          <div class="pj-text">
+            <p>
+              사용자는 꾸준한 공부 습관을 만들고 싶고, 앱은 광고로 수익을 내는 것이 목표입니다.<br />
+              하지만 시간이 지날수록 앱을 열지 않게 되고, 공부도 덜 하게 되는 문제가 있었습니다.
+            </p>
+            <p>기존 앱의 문제를 크게 세 가지로 정리했습니다.</p>
+          </div>
+        </div>
+        <ol class="pj-roles pj-flow">
+          <li>
+            <span>01 · UI</span>
+            <strong>핵심 기능 배치</strong>
+            <p>
+              친구 목록이 가장 위에 있고, 친구 초대 버튼이 가장 눈에 띄어 공부보다 초대가
+              중요한 기능처럼 보였습니다.
+            </p>
+          </li>
+          <li>
+            <span>02 · 동기 부여</span>
+            <strong>학습을 이어갈 이유 부족</strong>
+            <p>
+              이번 주 목표를 얼마나 채웠는지 외에는 동기를 줄 요소가 없고, 포인트를 모으면
+              무엇이 좋은지 알 수 없었습니다.
+            </p>
+          </li>
+          <li>
+            <span>03 · 광고</span>
+            <strong>사용자와 맞지 않는 광고</strong>
+            <p>
+              광고가 사용자의 필요와 이어지지 않았습니다. 포인트로 나에게 맞는 책을 사도록
+              이끌 필요가 있었습니다.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ===== why ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"계속해서 why?를 물었습니다"</h2>
+          <div class="pj-text">
+            <p>
+              기존 화면의 요소 하나하나에 ‘왜 여기에 있을까?’를 묻고, 사용자 입장에서 다시
+              생각했습니다.
+            </p>
+          </div>
+        </div>
+        <figure class="ux-why">
+          <img
+            loading="lazy"
+            src="../images/projects/app-redesign/web/why.webp"
+            width="2000"
+            height="1839"
+            alt="기존 앱 화면의 뒤로가기, 초대 버튼, 공부 시간, 버튼 배치 등에 질문을 단 분석 이미지"
+          />
+        </figure>
+      </section>
+
+      <!-- ===== 전후 ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"공부를 가장 먼저 보이게"</h2>
+          <div class="pj-text">
+            <p>
+              친구 목록 → 공부 시간 → 문제 → 광고 순서였던 화면을<br />
+              연속 학습 → 공부 시간 → 문제 → 친구 순서로 바꿔, 공부 습관을 만드는 요소를 위로
+              올렸습니다.
+            </p>
+          </div>
+        </div>
+        <div class="pj-phones pj-phones--same">
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/app-redesign/web/before.webp"
+              width="997"
+              height="2159"
+              alt="기존 학습 앱 홈 화면"
+            />
+            <figcaption>기존</figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/app-redesign/web/after.webp"
+              width="995"
+              height="2116"
+              alt="개선한 학습 앱 홈 화면"
+            />
+            <figcaption>개선</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="pj-wrap pj-section">
+        <p class="ux-num">01</p>
+        <h2 class="ux-title">일일 연속 학습량 캘린더</h2>
+        <div class="ux-fix">
+          <div class="ux-fix__imgs">
+            <img
+              loading="lazy"
+              src="../images/projects/app-redesign/web/after-topsection.webp"
+              width="726"
+              height="160"
+              alt="요일별로 연속 학습 여부를 보여주는 캘린더"
+            />
+          </div>
+          <div class="ux-fix__text">
+            <div class="ux-note ux-note--after">
+              <span>Solution</span>
+              <p>연속으로 공부한 날을 캘린더로 보여줘, 학습을 이어가고 싶은 마음이 들게 했습니다.</p>
+              <p>행동경제학의 <strong>넛지 이론</strong>에 따르면 시각적 피드백은 사용자의 행동을 이끄는 효과가 있습니다.</p>
+              <p>실제로 개발자 친구 11명에게 물어보니 81.8%가 깃허브 잔디 심기가 꾸준한 공부에 영향을 준다고 답했고, 이미 서비스 중인 학습 앱들도 캘린더로 학습 동기를 높이고 있었습니다.</p>
+            </div>
+          </div>
+        </div>
+        <figure class="ux-wide">
+          <img
+            loading="lazy"
+            src="../images/projects/app-redesign/web/nudge.webp"
+            width="2000"
+            height="994"
+            alt="개발자 11명 대상 설문 결과 81.8%와 다른 학습 앱의 연속 학습 캘린더 사례"
+          />
+        </figure>
+      </section>
+
+      <section class="pj-wrap pj-section">
+        <p class="ux-num">02</p>
+        <h2 class="ux-title">학습 목표 UI 개선</h2>
+        <div class="ux-fix">
+          <div class="ux-fix__imgs">
+            <img
+              loading="lazy"
+              src="../images/projects/app-redesign/web/before-studytime.webp"
+              width="1466"
+              height="609"
+              alt="공부 시작과 공부 정지 버튼이 함께 있는 기존 학습 목표 영역"
+            />
+            <span class="ux-arrow" aria-hidden="true">↓</span>
+            <img
+              loading="lazy"
+              src="../images/projects/app-redesign/web/after-studytime.webp"
+              width="726"
+              height="216"
+              alt="남은 시간과 하나로 합친 공부 시작 버튼이 있는 개선된 학습 목표 영역"
+            />
+          </div>
+          <div class="ux-fix__text">
+            <div class="ux-note">
+              <span>Problem</span>
+              <p>남은 공부 시간이 보이지 않아, 목표의 어디까지 왔는지 알 수 없었습니다.</p>
+              <p>공부 시작과 정지 버튼이 함께 보여, 무엇을 눌러야 할지 헷갈렸습니다.</p>
+            </div>
+            <div class="ux-note ux-note--after">
+              <span>Solution</span>
+              <p><strong>남은 학습량</strong>을 보여줘 목표를 끝까지 채우고 싶게 했습니다.</p>
+              <p>버튼을 하나로 합쳐 고민 없이 바로 공부를 시작할 수 있게 하고, 시작 버튼은 강조 색으로 눈에 띄게 했습니다.</p>
+              <p>자주 쓰지 않는 목표 시간 설정은 작은 아이콘으로 바꿔 핵심 기능에 집중하게 했습니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pj-wrap pj-section">
+        <p class="ux-num">03</p>
+        <h2 class="ux-title">문제 풀기 UI 개선</h2>
+        <div class="ux-fix">
+          <div class="ux-fix__imgs">
+            <img
+              loading="lazy"
+              src="../images/projects/app-redesign/web/before-gostudy.webp"
+              width="1466"
+              height="312"
+              alt="보상 문구가 문제보다 크게 보이는 기존 문제 영역"
+            />
+            <span class="ux-arrow" aria-hidden="true">↓</span>
+            <img
+              loading="lazy"
+              src="../images/projects/app-redesign/web/after-gostudy.webp"
+              width="726"
+              height="518"
+              alt="난이도 탭과 문제 풀기 버튼, 상위 퍼센트가 있는 개선된 문제 영역"
+            />
+          </div>
+          <div class="ux-fix__text">
+            <div class="ux-note">
+              <span>Problem</span>
+              <p>문제보다 보상 문구가 더 눈에 띄어, 공부보다 보상이 먼저 보였습니다.</p>
+              <p>회색 ‘문제 보기’ 버튼은 꺼진 버튼처럼 보여 누르고 싶지 않았습니다.</p>
+            </div>
+            <div class="ux-note ux-note--after">
+              <span>Solution</span>
+              <p>문제 풀기 버튼과 보상을 하나로 합쳐, <strong>행동과 보상을 바로 연결</strong>했습니다.</p>
+              <p>정답률에 따라 문제를 난이도별로 나눠, 보상 때문이 아니라 내 수준에 맞게 푸는 경험을 만들었습니다.</p>
+              <p>상위 몇 퍼센트인지 보여줘 경쟁심과 성취감을 함께 느끼게 했습니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pj-wrap pj-section">
+        <p class="ux-num">04</p>
+        <h2 class="ux-title">광고 UI 개선</h2>
+        <div class="ux-fix">
+          <div class="ux-fix__imgs">
+            <img
+              loading="lazy"
+              src="../images/projects/app-redesign/web/before-ads.webp"
+              width="1466"
+              height="312"
+              alt="무료 인강 보기를 내세운 기존 광고 영역"
+            />
+            <span class="ux-arrow" aria-hidden="true">↓</span>
+            <img
+              loading="lazy"
+              src="../images/projects/app-redesign/web/ad-after.webp"
+              width="1500"
+              height="320"
+              alt="포인트로 문제집을 구매하도록 바꾼 개선된 광고 영역"
+            />
+          </div>
+          <div class="ux-fix__text">
+            <div class="ux-note">
+              <span>Problem</span>
+              <p>다른 학습 플랫폼과 비교해 이 앱만의 장점이 보이지 않았습니다.</p>
+              <p>앱에서 모은 포인트와 광고가 이어지지 않았습니다.</p>
+            </div>
+            <div class="ux-note ux-note--after">
+              <span>Solution</span>
+              <p>광고 문구를 ‘포인트로 문제집 구매하기’로 바꿔, 모은 포인트를 <strong>쓸 수 있는 자산</strong>으로 느끼게 했습니다.</p>
+              <p>무분별한 광고 대신, 사용자의 수준에 맞는 교재를 추천하도록 했습니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pj-wrap pj-section">
+        <p class="ux-num">05</p>
+        <h2 class="ux-title">친구 목록 UI 개선</h2>
+        <div class="ux-fix">
+          <div class="ux-fix__imgs">
+            <img
+              loading="lazy"
+              src="../images/projects/app-redesign/web/before-friends.webp"
+              width="1466"
+              height="952"
+              alt="초대하기 버튼이 두 개 있는 기존 친구 목록"
+            />
+            <span class="ux-arrow" aria-hidden="true">↓</span>
+            <img
+              loading="lazy"
+              src="../images/projects/app-redesign/web/after-friends.webp"
+              width="756"
+              height="394"
+              alt="공부 중인 친구를 강조한 개선된 친구 목록"
+            />
+          </div>
+          <div class="ux-fix__text">
+            <div class="ux-note">
+              <span>Problem</span>
+              <p>친구 초대 버튼이 두 개나 있어 화면이 복잡하고, 앱의 주된 목적이 흐려졌습니다.</p>
+            </div>
+            <div class="ux-note ux-note--after">
+              <span>Solution</span>
+              <p>초대 버튼을 하나로 줄여 화면을 단순하게 정리했습니다.</p>
+              <p>지금 공부 중인 친구를 테두리로 강조해, 친구와 <strong>함께 공부하는 느낌</strong>과 적당한 경쟁심을 주었습니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 추가 기능 ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"이런 기능도 제안했습니다"</h2>
+        </div>
+        <div class="pj-pair pj-pair--roles">
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/app-redesign/web/plus-function-1.webp"
+              width="1372"
+              height="1586"
+              alt="찜한 도서별로 구매까지 남은 포인트를 보여주는 화면"
+            />
+            <figcaption>
+              <strong>찜한 도서 포인트 진척도</strong>
+              찜한 책을 사기까지 남은 포인트를 보여줘, 공부 목표와 보상을 연결했습니다.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/app-redesign/web/plus-function-2.webp"
+              width="1500"
+              height="676"
+              alt="요일별 난이도별 문제 풀이 양을 보여주는 그래프"
+            />
+            <figcaption>
+              <strong>일일 문제 풀이 그래프</strong>
+              난이도별로 하루에 푼 문제를 그래프로 보여줘, 부족한 부분을 스스로 채우게 했습니다.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== 기대 효과 ===== -->
+      <section class="pj-band pj-band--dark">
+        <div class="pj-wrap">
+          <div class="pj-split">
+            <h2>"기대 효과"</h2>
+          </div>
+          <ul class="pj-roles pj-steps pj-result">
+            <li>
+              <span>01</span>
+              <strong>사용 빈도 증가</strong>
+              <p>연속 학습일과 상위 퍼센트로 성취감과 경쟁심을 자극해 꾸준한 습관을 만듭니다.</p>
+            </li>
+            <li>
+              <span>02</span>
+              <strong>사용성 개선</strong>
+              <p>화면 순서 변경, 버튼 정리, 수준별 문제로 더 쉽고 나에게 맞는 경험을 줍니다.</p>
+            </li>
+            <li>
+              <span>03</span>
+              <strong>수익 전환 개선</strong>
+              <p>포인트를 쓸 곳을 분명히 해 앱 안의 구매와 광고 전환 가능성을 높입니다.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pj-wrap pj-foot">
+      <a href="../index.html#project-app-redesign">프로젝트 목록으로 돌아가기</a>
+    </footer>
+    <script src="../js/project.js?v=d8a786e6"></script>
+  </body>
+</html>
