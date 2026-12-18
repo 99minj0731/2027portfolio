@@ -18,15 +18,17 @@
       - award  : 수상 표시가 필요하면 true
    ========================================================= */
 const PROJECT_GROUPS = [
+  { key: "main", name: "대표 프로젝트" },
   { key: "brand", name: "브랜드 디자인" },
+  { key: "uxui", name: "UX/UI · 프론트개발" },
+  { key: "web", name: "웹 기획 · 개발" },
   { key: "package", name: "패키지 디자인" },
   { key: "ai", name: "AI 크리에이티브" },
-  { key: "web", name: "웹 기획 · 개발" },
-  { key: "uxui", name: "UX/UI · 앱" },
   { key: "marketing", name: "마케팅" },
 ];
 
 const PROJECT_TAGS = {
+  main: "Main",
   brand: "Brand",
   package: "Package",
   ai: "AI",
@@ -37,14 +39,17 @@ const PROJECT_TAGS = {
 
 const PROJECTS = [
   /* ----- 브랜드 디자인 ----- */
+
   {
     id: "young-launch",
-    group: "brand",
+    group: "main",
     title: "신메뉴 영프파 런칭",
     tags: ["AI", "Poster design", "Photography", "Copywriting"],
     thumb: "images/projects/young-launch/thumb.jpg",
     url: "projects/young-launch.html",
   },
+  /* ----- 브랜드 디자인 ----- */
+
   {
     id: "matcha-cassava",
     group: "brand",
@@ -72,6 +77,14 @@ const PROJECTS = [
 
   /* ----- 패키지 디자인 ----- */
   {
+    id: "frozen-veg",
+    group: "package",
+    title: "냉동야채믹스 패키지 디자인",
+    tags: ["package"],
+    thumb: "images/projects/frozen-veg/thumb.jpg",
+    url: "projects/frozen-veg.html",
+  },
+  {
     id: "poke-bowl",
     group: "package",
     title: "포케 용기 디자인",
@@ -87,22 +100,14 @@ const PROJECTS = [
     thumb: "images/projects/lunchbox/thumb.jpg",
     url: "",
   },
-  {
-    id: "cup-holder",
-    group: "package",
-    title: "컵홀더 디자인",
-    tags: ["package"],
-    thumb: "images/projects/cup-holder/thumb.jpg",
-    url: "",
-  },
-  {
-    id: "frozen-veg",
-    group: "package",
-    title: "냉동야채믹스 패키지 디자인",
-    tags: ["package"],
-    thumb: "images/projects/frozen-veg/thumb.jpg",
-    url: "projects/frozen-veg.html",
-  },
+  // {
+  //   id: "cup-holder",
+  //   group: "package",
+  //   title: "컵홀더 디자인",
+  //   tags: ["package"],
+  //   thumb: "images/projects/cup-holder/thumb.jpg",
+  //   url: "",
+  // },
 
   /* ----- 웹 기획 · 개발 ----- */
   {
@@ -115,7 +120,7 @@ const PROJECTS = [
   },
   {
     id: "poke-game",
-    group: "web",
+    group: "main",
     title: "나만의 포케 만들기",
     tags: ["web"],
     thumb: "images/projects/poke-game/thumb.jpg",
@@ -150,7 +155,7 @@ const PROJECTS = [
   },
   {
     id: "app-redesign",
-    group: "uxui",
+    group: "main",
     title: "기존 앱 UX/UI 리디자인",
     tags: ["uxui"],
     thumb: "images/projects/app-redesign/thumb.jpg",

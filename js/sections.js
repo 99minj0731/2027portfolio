@@ -39,7 +39,10 @@
   /* ---------- 프로젝트 카드 (사이드바와 같은 묶음별) ---------- */
   const grid = document.getElementById("projectGrid");
   if (grid && typeof PROJECTS !== "undefined") {
-    const GROUPS = typeof PROJECT_GROUPS !== "undefined" ? PROJECT_GROUPS : [{ key: "", name: "" }];
+    const GROUPS =
+      typeof PROJECT_GROUPS !== "undefined"
+        ? PROJECT_GROUPS
+        : [{ key: "", name: "" }];
     GROUPS.forEach((g) => {
       const projects = PROJECTS.filter((p) => (p.group || "") === g.key);
       if (!projects.length) return;
@@ -71,17 +74,21 @@
           img.alt = "";
           img.loading = "lazy";
           // 파일이 아직 없으면 자리표시로
-          img.addEventListener("error", () => { thumb.textContent = "이미지 준비 중"; });
+          img.addEventListener("error", () => {
+            thumb.textContent = "프로젝트 준비 중";
+          });
           thumb.appendChild(img);
         } else {
           thumb.textContent = "이미지 준비 중";
         }
-        a.querySelector(".pcard__title").textContent = (p.award ? "🏆 " : "") + p.title;
+        a.querySelector(".pcard__title").textContent =
+          (p.award ? "🏆 " : "") + p.title;
         const tags = a.querySelector(".pcard__tags");
         (p.tags || []).forEach((t) => {
           const s = document.createElement("span");
           s.className = "pcard__tag";
-          s.textContent = (typeof PROJECT_TAGS !== "undefined" && PROJECT_TAGS[t]) || t;
+          s.textContent =
+            (typeof PROJECT_TAGS !== "undefined" && PROJECT_TAGS[t]) || t;
           tags.appendChild(s);
         });
         cards.appendChild(a);
