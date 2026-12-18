@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>레미파 · 앱 기획부터 출시까지</title>
+    <meta
+      name="description"
+      content="일상 속 작은 미션으로 나다움을 찾아가는 앱 레미파의 MVP 검증, UI/UX 디자인, 출시"
+    />
+    <link rel="stylesheet" href="../css/fonts.css?v=444881f6" />
+    <link rel="stylesheet" href="../css/project.css?v=5d5b7477" />
+    <!-- 이 프로젝트의 색 (앱의 주황·크림색) -->
+    <style>
+      :root {
+        --p-accent: #ffb366;
+        --p-accent-text: #d97a1e;
+        --p-dark: #3a2a1f;
+        --p-brand: #fff6ea;
+        --p-brand-text: #3a2a1f;
+        --p-hero: linear-gradient(120deg, #fffaf3 0%, #ffe9cf 55%, #ffc98e 100%);
+      }
+      /* 밝은 배경이라 첫 화면 글자를 진한 갈색으로 */
+      .pj-hero {
+        color: #3a2a1f;
+      }
+      .pj-hero__img {
+        justify-self: center;
+      }
+      .pj-band--brand figcaption {
+        color: #6a5a4e;
+      }
+      /* MVP 참여 화면: 두 이미지를 같은 높이로 */
+      .lm-row {
+        display: flex;
+        justify-content: center;
+        gap: clamp(16px, 3vw, 40px);
+      }
+      .lm-row img {
+        width: auto;
+        height: clamp(160px, 36vw, 480px);
+      }
+      .lm-mt {
+        margin-top: clamp(40px, 5vw, 64px);
+      }
+      .lm-wide img {
+        width: 100%;
+      }
+      .lm-mid {
+        width: min(100%, 900px);
+        margin-inline: auto;
+      }
+      /* MVP 결과 숫자 */
+      .lm-nums {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--gap);
+        margin-top: clamp(40px, 5vw, 64px);
+        text-align: center;
+      }
+      .lm-nums strong {
+        display: block;
+        color: var(--p-accent);
+        font-size: clamp(40px, 5.5vw, 68px);
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      .lm-nums p {
+        margin-top: 10px;
+        font-size: 16px;
+      }
+      .lm-charts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: clamp(32px, 4vw, 48px);
+      }
+      .lm-charts img {
+        width: 100%;
+        border-radius: 10px;
+      }
+      /* 아이콘 설명 */
+      .lm-icons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: clamp(20px, 4vw, 56px);
+        margin-top: clamp(40px, 5vw, 56px);
+      }
+      .lm-icons img {
+        width: auto;
+        height: 40px;
+        margin-inline: auto;
+      }
+      .lm-icons figcaption {
+        font-size: 14px;
+      }
+      /* 회고 작성 5단계 */
+      .lm-steps {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: clamp(12px, 2vw, 24px);
+        margin-top: clamp(40px, 5vw, 64px);
+      }
+      .lm-steps img {
+        width: 100%;
+      }
+      .lm-steps figcaption span {
+        display: inline-grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        margin-right: 6px;
+        border-radius: 50%;
+        background: var(--p-accent);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      /* 이모티콘 · 일러스트 */
+      .lm-assets {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(32px, 5vw, 64px);
+        align-items: center;
+        margin-top: clamp(40px, 5vw, 64px);
+      }
+      .lm-assets img {
+        width: 100%;
+      }
+      .lm-assets__side {
+        display: grid;
+        gap: clamp(28px, 4vw, 48px);
+      }
+      @media (max-width: 760px) {
+        .lm-steps {
+          grid-template-columns: repeat(5, 62%);
+          overflow-x: auto;
+          padding-bottom: 8px;
+          scroll-snap-type: x mandatory;
+        }
+        .lm-steps figure {
+          scroll-snap-align: start;
+        }
+        .lm-nums,
+        .lm-charts,
+        .lm-assets {
+          grid-template-columns: 1fr;
+        }
+        .pj-phones--same {
+          --phone-h: 420px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="pj-nav">
+      <a href="../index.html#project-remipa" class="pj-nav__pill">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path
+            d="M15 5l-7 7 7 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        프로젝트 목록
+      </a>
+    </header>
+
+    <main>
+      <!-- ===== 첫 화면 ===== -->
+      <section class="pj-hero">
+        <div class="pj-hero__inner">
+          <div class="pj-hero__text">
+            <p class="pj-hero__client">Let Me Find Myself · Google Play 출시</p>
+            <h1>Lemefa</h1>
+            <p class="pj-hero__lede">
+              일상 속 작은 미션을 통해<br />
+              나다움을 찾아가는 서비스
+            </p>
+            <!-- <p class="pj-cta">
+              <a
+                href="https://play.google.com/store/apps/details?id=kr.pe.twomonth.lemifa"
+                target="_blank"
+                rel="noopener"
+                >Google Play에서 보기 ↗</a
+              > -->
+            </p>
+          </div>
+          <img
+            class="pj-hero__img pj-hero__img--cut"
+            src="../images/projects/remipa/web/home.webp"
+            width="474"
+            height="999"
+            alt="오늘의 미션과 오늘의 질문이 보이는 레미파 홈 화면"
+          />
+        </div>
+      </section>
+
+      <!-- ===== 기본 정보 ===== -->
+      <section class="pj-wrap">
+        <dl class="pj-facts">
+          <div>
+            <dt>기간</dt>
+            <dd>2025.07 – 2026.01 (약 7개월)</dd>
+          </div>
+          <div>
+            <dt>팀</dt>
+            <dd>SSAFY 수료생 사이드 프로젝트<br />4명 (백엔드 2 · 프론트엔드 2)</dd>
+          </div>
+          <div>
+            <dt>사용 툴</dt>
+            <dd>Figma · Illustrator<br />Flutter · Android Studio</dd>
+          </div>
+          <div>
+            <dt>역할 (기여도 40%)</dt>
+            <dd>UI/UX · 전체 디자인<br />프론트엔드</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ===== MVP ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"만들기 전에, 먼저 2주간 써 보게 했습니다"</h2>
+          <div class="pj-text">
+            <p>
+              개발에 앞서 MVP 단계에서 2주간 사용자 테스트를 했습니다. 인스타그램으로 약 15명의
+              참여자를 모으고, 카카오톡 오픈채팅에서 매일 미션을 하며
+              <strong>실제 사용과 비슷한 환경</strong>에서 테스트했습니다.
+            </p>
+            <p>
+              사전 설문으로 사용 동기와 기대를 물어, 기능 검증뿐 아니라 사용자가 무엇을
+              원하는지 구체적으로 이해하고 그에 맞춰 MVP를 설계했습니다.
+            </p>
+          </div>
+        </div>
+        <div class="lm-row">
+          <img
+            loading="lazy"
+            src="../images/projects/remipa/web/mvp-sns-profile.webp"
+            width="399"
+            height="842"
+            alt="참여자를 모집한 레미파 인스타그램 계정"
+          />
+          <img
+            loading="lazy"
+            src="../images/projects/remipa/web/mvp-kakao.webp"
+            width="919"
+            height="836"
+            alt="참여자들이 미션 회고를 올린 카카오톡 오픈채팅"
+          />
+        </div>
+        <figure class="lm-mid lm-wide lm-mt">
+          <img
+            loading="lazy"
+            src="../images/projects/remipa/web/mvp-why-needed.webp"
+            width="1400"
+            height="945"
+            alt="레미파가 필요한 이유를 묻는 사전 설문 응답"
+          />
+          <figcaption>사전 설문 · ‘레미파가 필요한 이유는 무엇인가요?’</figcaption>
+        </figure>
+      </section>
+
+      <!-- ===== MVP 결과 ===== -->
+      <section class="pj-band pj-band--dark">
+        <div class="pj-wrap">
+          <div class="pj-split">
+            <h2>"써 본 사람들이 다시 하고 싶다고 했습니다"</h2>
+            <div class="pj-text">
+              <p>
+                2주 테스트가 끝난 뒤 미션 만족도와 개선점, 계속 쓸 생각이 있는지 설문했습니다.
+                만족도와 자기 이해 도움 모두 높게 나와 <strong>서비스의 가능성을 확인</strong>했고,
+                이 결과를 바탕으로 실제 개발을 시작했습니다.
+              </p>
+              <p>
+                아쉬웠던 점으로는 ‘미션 후 적어야 할 문항이 너무 많아 귀찮다’는 의견이 있었고,
+                이는 앱의 회고 작성 화면을 설계하는 출발점이 되었습니다.
+              </p>
+            </div>
+          </div>
+          <div class="lm-nums">
+            <div>
+              <strong>100%</strong>
+              <p>전체 프로그램 만족도<br />4점 이상 (5점 만점)</p>
+            </div>
+            <div>
+              <strong>90.9%</strong>
+              <p>다시 참여할 의향<br />4점 이상</p>
+            </div>
+            <div>
+              <strong>81.8%</strong>
+              <p>나를 이해하는 데 도움<br />4점 이상</p>
+            </div>
+          </div>
+          <div class="lm-charts">
+            <img
+              loading="lazy"
+              src="../images/projects/remipa/web/mvp-result-1.webp"
+              width="594"
+              height="301"
+              alt="나를 이해하는 데 도움이 되었는지에 대한 응답 그래프"
+            />
+            <img
+              loading="lazy"
+              src="../images/projects/remipa/web/mvp-result-2.webp"
+              width="632"
+              height="301"
+              alt="전체 만족도 응답 그래프"
+            />
+            <img
+              loading="lazy"
+              src="../images/projects/remipa/web/mvp-result-3.webp"
+              width="556"
+              height="301"
+              alt="다시 참여할 의향 응답 그래프"
+            />
+          </div>
+          <p class="pj-note" style="color: #b9aea4">응답 11명</p>
+        </div>
+      </section>
+
+      <!-- ===== 메인 화면 ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"오늘 할 미션 3개, 한 화면에서"</h2>
+          <div class="pj-text">
+            <p>
+              메인 화면에서는 오늘 해야 할 메인 미션 3개와 오늘의 질문을 확인할 수 있습니다.
+              미션을 누르면 아래로 <strong>상세 내용이 펼쳐져</strong>, 화면을 옮기지 않고 바로
+              확인할 수 있습니다.
+            </p>
+            <p>
+              왼쪽 아이콘으로 미션을 했는지, 오른쪽 아이콘으로 작성 · 피드백 상태를 보여줘
+              지금 어디까지 했는지 한눈에 알 수 있게 했습니다.
+            </p>
+          </div>
+        </div>
+        <div class="pj-phones pj-phones--same">
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/remipa/web/home-mission-delay.webp"
+              width="575"
+              height="1212"
+              alt="미션 하나를 완료한 메인 화면"
+            />
+            <figcaption>미션 완료 표시</figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/remipa/web/home-mission-detail.webp"
+              width="575"
+              height="1212"
+              alt="미션을 눌러 상세 설명이 펼쳐진 메인 화면"
+            />
+            <figcaption>누르면 펼쳐지는 상세 내용</figcaption>
+          </figure>
+        </div>
+        <div class="lm-icons">
+          <figure>
+            <img loading="lazy" src="../images/projects/remipa/web/main-mission-uncompleleted.webp" alt="미션 실행 전 아이콘" />
+            <figcaption>미션 실행 전</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="../images/projects/remipa/web/main-mission-compleleted.webp" alt="미션 실행 후 아이콘" />
+            <figcaption>미션 실행 후</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="../images/projects/remipa/web/write-main-mission.webp" alt="작성하기 아이콘" />
+            <figcaption>작성하기</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="../images/projects/remipa/web/before-feedback.webp" alt="피드백 대기 아이콘" />
+            <figcaption>피드백 대기</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="../images/projects/remipa/web/after-feedback.webp" alt="피드백 완료 아이콘" />
+            <figcaption>피드백 완료</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== 미션 작성 ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"적을 게 많다는 피드백, 5단계로 나눴습니다"</h2>
+          <div class="pj-text">
+            <p>
+              MVP에서 ‘입력할 게 많아 번거롭다’는 의견을 반영해, 회고 작성을
+              <strong>5단계로 나누고</strong> 일부 항목은 고르기만 하면 되도록 바꿨습니다.
+            </p>
+            <p>
+              입력 부담을 줄였고, 자동 저장으로 중간에 화면을 나가도 작성한 내용이 남아
+              있도록 했습니다.
+            </p>
+          </div>
+        </div>
+        <div class="lm-steps">
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/remipa/web/main-mission-step-1.webp"
+              width="617"
+              height="1300"
+              alt="미션 회고 1단계: 어떤 부분이 좋았나요?"
+            />
+            <figcaption><span>1</span>좋았던 점</figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/remipa/web/main-mission-step-2.webp"
+              width="617"
+              height="1300"
+              alt="미션 회고 2단계: 어떤 부분이 힘들었나요?"
+            />
+            <figcaption><span>2</span>힘들었던 점</figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/remipa/web/main-mission-step-3.webp"
+              width="617"
+              height="1300"
+              alt="미션 회고 3단계: 얼마나 몰입했나요?"
+            />
+            <figcaption><span>3</span>몰입도 (슬라이더)</figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/remipa/web/main-mission-step-4.webp"
+              width="617"
+              height="1300"
+              alt="미션 회고 4단계: 기분이 어떠셨나요?"
+            />
+            <figcaption><span>4</span>감정 (선택)</figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/remipa/web/main-mission-step-5.webp"
+              width="617"
+              height="1300"
+              alt="미션 회고 5단계: 언제 수행하셨나요?"
+            />
+            <figcaption><span>5</span>시간 · 날씨 · 느낀 점</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== 오늘의 질문 · 캘린더 ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"다이어리를 쓰듯 가볍게"</h2>
+          <div class="pj-text">
+            <p>
+              부담 없이 참여할 수 있도록 메인 화면 아래에 매일 바뀌는 오늘의 질문을 두었습니다.
+              <strong>스티커와 메모지 모양의 UI</strong>로 다이어리를 쓰는 느낌을 주어, 자연스럽게
+              글을 남기고 싶게 했습니다.
+            </p>
+            <p>
+              MVP에서 ‘내가 한 미션과 기록을 다시 보고 싶다’는 의견이 있어 캘린더를 추가했습니다.
+              GitHub 잔디처럼 미션을 한 날에 표시가 남고, 날짜를 누르면 그날의 미션과 기록을
+              다시 볼 수 있습니다.
+            </p>
+          </div>
+        </div>
+        <div class="pj-phones pj-phones--same">
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/remipa/web/sub-mission.webp"
+              width="617"
+              height="1300"
+              alt="오늘의 질문이 메모지 모양으로 보이는 화면"
+            />
+            <figcaption>오늘의 질문</figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/remipa/web/sub-mission-detail.webp"
+              width="616"
+              height="1300"
+              alt="메모지에 오늘의 질문 답을 적는 화면"
+            />
+            <figcaption>답 작성</figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/remipa/web/calendar.webp"
+              width="617"
+              height="1300"
+              alt="미션을 한 날짜가 표시된 캘린더와 그날의 미션 기록"
+            />
+            <figcaption>캘린더</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== 리포트 ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"쌓인 기록은 리포트로"</h2>
+          <div class="pj-text">
+            <p>
+              미션을 할 때 남긴 시간, 몰입도, 날씨, 감정, 좋았던 점과 힘들었던 점을 리포트로
+              모아 보여줍니다. 나에게 잘 맞는 활동을 이유(Why)와 방법(How)으로 정리해, 기록이
+              나를 알아가는 데 쓰이도록 했습니다.
+            </p>
+          </div>
+        </div>
+        <div class="pj-phones pj-phones--same">
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/remipa/web/report-1.webp"
+              width="616"
+              height="1300"
+              alt="미션 정보와 감정 기록이 정리된 리포트 화면"
+            />
+            <figcaption>미션별 기록</figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/remipa/web/report-2.webp"
+              width="616"
+              height="1300"
+              alt="나에게 잘 맞는 활동을 Why와 How로 정리한 리포트 화면"
+            />
+            <figcaption>나에게 잘 맞는 활동</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== 이모티콘 · 일러스트 ===== -->
+      <section class="pj-band pj-band--brand">
+        <div class="pj-wrap">
+          <div class="pj-split">
+            <h2>"일기장 같은 따뜻함"</h2>
+            <div class="pj-text">
+              <p>
+                기록이 중심인 서비스라, 앱 전체에 일기장 같은 따뜻한 감성을 담고자 했습니다.
+                감정 이모티콘, 날씨 아이콘, 스티커, 메모지처럼 아날로그 다이어리를 떠올리게 하는
+                에셋을 직접 그려, 편안한 분위기에서 자연스럽게 기록할 수 있게 했습니다.
+              </p>
+            </div>
+          </div>
+          <div class="lm-assets">
+            <figure>
+              <img
+                loading="lazy"
+                src="../images/projects/remipa/web/emotion-emoji.webp"
+                width="1283"
+                height="1218"
+                alt="슬픔, 신선함, 즐거움 등 20가지 감정 이모티콘"
+              />
+              <figcaption>감정 이모티콘 20종</figcaption>
+            </figure>
+            <div class="lm-assets__side">
+              <figure>
+                <img
+                  loading="lazy"
+                  src="../images/projects/remipa/web/weather-illust.webp"
+                  width="1272"
+                  height="179"
+                  alt="맑음, 흐림, 눈, 비, 구름 날씨 아이콘"
+                />
+                <figcaption>날씨 아이콘</figcaption>
+              </figure>
+              <figure>
+                <img
+                  loading="lazy"
+                  src="../images/projects/remipa/web/sticker-illust.webp"
+                  width="692"
+                  height="352"
+                  alt="체크무늬와 물방울 무늬의 마스킹테이프 스티커"
+                />
+                <figcaption>마스킹테이프 스티커</figcaption>
+              </figure>
+              <figure>
+                <img
+                  loading="lazy"
+                  src="../images/projects/remipa/web/memo-illust.webp"
+                  width="1400"
+                  height="669"
+                  alt="테이프가 붙은 줄 메모지"
+                />
+                <figcaption>메모지</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 회고 ===== -->
+      <section class="pj-band pj-band--dark">
+        <div class="pj-wrap">
+          <div class="pj-split">
+            <h2>"하나의 서비스를 끝까지, 출시까지"</h2>
+          </div>
+          <ul class="pj-roles pj-steps">
+            <li>
+              <span>01</span>
+              <strong>사용자에게 먼저 묻기</strong>
+              <p>
+                MVP부터 2주간 실제 사용자와 테스트하며 피드백을 모으고, 그것으로 기능을 고쳐 가는
+                과정을 직접 경험했습니다.
+              </p>
+            </li>
+            <li>
+              <span>02</span>
+              <strong>에셋까지 직접</strong>
+              <p>
+                이모티콘, 스티커 같은 UI 에셋을 직접 그리며 디자인 역량도 함께 키웠습니다.
+              </p>
+            </li>
+            <li>
+              <span>03</span>
+              <strong>기획부터 사용자 유입까지</strong>
+              <p>
+                Flutter로 앱을 만들고, 출시를 목표로 인스타그램 홍보까지 하며 서비스의 전체
+                흐름을 이해했습니다.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pj-wrap pj-foot">
+      <a href="../index.html#project-remipa">프로젝트 목록으로 돌아가기</a>
+    </footer>
+    <script src="../js/project.js?v=d8a786e6"></script>
+  </body>
+</html>

@@ -129,7 +129,7 @@ const PROJECTS = [
     title: "레미파 앱 기획부터 출시까지",
     tags: ["uxui"],
     thumb: "images/projects/remipa/thumb.jpg",
-    url: "",
+    url: "projects/remipa.html",
   },
   {
     id: "peaktime",
