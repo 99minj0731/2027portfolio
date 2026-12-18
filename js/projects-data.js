@@ -67,6 +67,14 @@ const PROJECTS = [
     url: "projects/key-image.html",
   },
   {
+    id: "qr-event",
+    group: "brand",
+    title: "지역별 오픈 현수막 · QR 이벤트 페이지",
+    tags: ["web", "brand"],
+    thumb: "images/projects/qr-event/thumb.jpg",
+    url: "projects/qr-event.html",
+  },
+  {
     id: "brand-etc",
     group: "brand",
     title: "영칼로리포케 시즌 프로모션",
@@ -110,14 +118,6 @@ const PROJECTS = [
   // },
 
   /* ----- 웹 기획 · 개발 ----- */
-  {
-    id: "qr-event",
-    group: "web",
-    title: "지역별 오픈 현수막 · QR 이벤트 페이지",
-    tags: ["web", "brand"],
-    thumb: "images/projects/qr-event/thumb.jpg",
-    url: "projects/qr-event.html",
-  },
   {
     id: "poke-game",
     group: "main",
@@ -165,10 +165,10 @@ const PROJECTS = [
   /* ----- 마케팅 ----- */
   {
     id: "ads",
-    group: "marketing",
-    title: "Meta · 네이버 · 당근 광고 운영",
+    group: "main",
+    title: "Meta · 네이버 광고 운영",
     tags: ["marketing"],
     thumb: "images/projects/ads/thumb.jpg",
-    url: "",
+    url: "projects/ads.html",
   },
 ];
