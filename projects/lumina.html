@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumina · 선한 행동 평가와 기부 연계 서비스</title>
+    <meta
+      name="description"
+      content="AI로 선한 행동을 평가하고 기부로 이어주는 서비스 루미나의 UI/UX·캐릭터·로고 디자인과 프론트엔드"
+    />
+    <link rel="stylesheet" href="../css/fonts.css?v=444881f6" />
+    <link rel="stylesheet" href="../css/project.css?v=5d5b7477" />
+    <!-- 이 프로젝트의 색 (앱의 보라색) -->
+    <style>
+      :root {
+        --p-accent: #9a94fb;
+        --p-accent-on: #fff;
+        --p-accent-text: #5b53e8;
+        --p-dark: #24214a;
+        --p-brand: #f4f3ff;
+        --p-brand-text: #24214a;
+        --p-hero: linear-gradient(120deg, #ffffff 0%, #efeeff 50%, #c9c5ff 100%);
+      }
+      /* 밝은 배경이라 첫 화면 글자를 진한 남색으로 */
+      .pj-hero {
+        color: #24214a;
+      }
+      .pj-hero__img {
+        justify-self: center;
+      }
+      .pj-cta a {
+        background: #5b53e8;
+      }
+      .lu-logo {
+        width: min(100%, 520px);
+        margin: 6px 0 18px;
+      }
+      .lu-mt {
+        margin-top: clamp(40px, 5vw, 64px);
+      }
+      .lu-wide img {
+        width: 100%;
+      }
+      /* 캐릭터 + 로고 */
+      .lu-brand {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: clamp(32px, 5vw, 72px);
+        align-items: center;
+        margin-top: clamp(40px, 5vw, 64px);
+      }
+      .lu-brand img {
+        width: 100%;
+      }
+      .lu-logos {
+        display: grid;
+        justify-items: center;
+        gap: 14px;
+        text-align: center;
+      }
+      .lu-logos img:first-child {
+        width: 62%;
+      }
+      .lu-arrow {
+        color: var(--p-accent-text);
+        font-size: 30px;
+        line-height: 1;
+      }
+      .lu-brand figcaption strong,
+      .lu-logos strong {
+        display: block;
+        margin-bottom: 4px;
+        color: #1b1b1d;
+        font-size: 20px;
+      }
+      /* 수정 전/후 */
+      .lu-fix {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(32px, 6vw, 88px);
+        align-items: center;
+      }
+      .lu-fix + .lu-fix {
+        margin-top: clamp(64px, 8vw, 112px);
+      }
+      .lu-fix .pj-phones--same {
+        --phone-h: 520px;
+      }
+      .lu-fix h3 {
+        margin-bottom: 14px;
+        color: #b9b4ff;
+        font-size: clamp(22px, 2.2vw, 28px);
+      }
+      .lu-fix p + p {
+        margin-top: 12px;
+      }
+      /* 화면 여러 장 */
+      .lu-steps {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: clamp(12px, 2vw, 24px);
+        align-items: end;
+        margin-top: clamp(40px, 5vw, 64px);
+      }
+      .lu-steps--4 {
+        grid-template-columns: repeat(4, 1fr);
+        width: min(100%, 980px);
+        margin-inline: auto;
+      }
+      .lu-steps img {
+        width: 100%;
+      }
+      /* 높이가 다른 화면을 같은 높이로 */
+      .lu-steps--same {
+        display: flex;
+        justify-content: center;
+      }
+      .lu-steps--same img {
+        width: auto;
+        height: clamp(300px, 34vw, 440px);
+      }
+      .lu-steps figcaption span {
+        display: inline-grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        margin-right: 6px;
+        border-radius: 50%;
+        background: var(--p-accent);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      @media (max-width: 760px) {
+        .lu-brand,
+        .lu-fix {
+          grid-template-columns: 1fr;
+        }
+        .lu-fix .pj-phones--same {
+          --phone-h: 420px;
+        }
+        .lu-steps {
+          grid-template-columns: repeat(5, 62%);
+          overflow-x: auto;
+          padding-bottom: 8px;
+          scroll-snap-type: x mandatory;
+        }
+        .lu-steps--4 {
+          grid-template-columns: repeat(4, 62%);
+        }
+        .lu-steps figure {
+          scroll-snap-align: start;
+        }
+        .lu-steps--same {
+          justify-content: flex-start;
+        }
+        .lu-steps--same figure {
+          flex: none;
+        }
+        .lu-steps--same img {
+          height: 420px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="pj-nav">
+      <a href="../index.html#project-lumina" class="pj-nav__pill">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path
+            d="M15 5l-7 7 7 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        프로젝트 목록
+      </a>
+    </header>
+
+    <main>
+      <!-- ===== 첫 화면 ===== -->
+      <section class="pj-hero">
+        <div class="pj-hero__inner">
+          <div class="pj-hero__text">
+            <p class="pj-hero__client">삼성 청년 SW 아카데미 · LK브라더스 기업연계</p>
+            <h1>
+              <img class="lu-logo" src="../images/projects/lumina/web/logo-after.webp" width="1182" height="230" alt="Lumina" />
+            </h1>
+            <p class="pj-hero__lede">
+              AI를 활용한<br />
+              선한 행동 평가 및 기부 연계 서비스
+            </p>
+            <p class="pj-cta">
+              <a
+                href="https://www.youtube.com/watch?v=TG523fdaDd0"
+                target="_blank"
+                rel="noopener"
+                >UCC 보기 ↗</a
+              >
+            </p>
+          </div>
+          <img
+            class="pj-hero__img pj-hero__img--cut"
+            src="../images/projects/lumina/web/home.webp"
+            width="617"
+            height="1300"
+            alt="캐릭터와 카카오·구글 시작하기 버튼이 있는 루미나 시작 화면"
+          />
+        </div>
+      </section>
+
+      <!-- ===== 기본 정보 ===== -->
+      <section class="pj-wrap">
+        <dl class="pj-facts">
+          <div>
+            <dt>기간</dt>
+            <dd>2025.04.14 – 05.22 (약 5주)</dd>
+          </div>
+          <div>
+            <dt>팀</dt>
+            <dd>6명<br />Infra 1 · AI 2 · 백엔드 1 · 프론트엔드 2</dd>
+          </div>
+          <div>
+            <dt>사용 툴</dt>
+            <dd>Figma · ChatGPT · Photoshop<br />React · TypeScript · Tailwind</dd>
+          </div>
+          <div>
+            <dt>역할 (기여도 40%)</dt>
+            <dd>UI/UX · 전체 디자인 · 프론트엔드<br />발표 자료 · UCC 제작</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ===== 소개 · UX ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"마음을 기록하고, 세상에 전하세요"</h2>
+          <div class="pj-text">
+            <p>
+              루미나는 일상의 선한 행동을 기록하면 AI가 이를 평가해 포인트로 돌려주고, 모은
+              포인트로 기부처에 기부할 수 있는 서비스입니다. LK브라더스와 협업한 기업연계
+              프로젝트이며, <strong>UCC 공모전에서 입상</strong>했습니다.
+            </p>
+            <p>
+              저는 앱 전체의 UX 디자인을 맡아, 시작 화면부터 피드, 기부처, 랭킹, 마이페이지까지
+              모든 화면의 흐름과 구성을 Figma로 설계했습니다.
+            </p>
+          </div>
+        </div>
+        <figure class="lu-wide">
+          <img
+            loading="lazy"
+            src="../images/projects/lumina/web/flow.webp"
+            width="2000"
+            height="788"
+            alt="시작, 메인, 검색, 댓글, 기부처, 기부 상세, 프로필 화면이 놓인 Figma 작업 화면"
+          />
+        </figure>
+      </section>
+
+      <!-- ===== 컴포넌트 · 컬러 ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"팀이 함께 쓰는 디자인 규칙"</h2>
+          <div class="pj-text">
+            <p>
+              버튼, 상단 · 하단 바처럼 반복해서 쓰는 요소는 <strong>컴포넌트</strong>로 만들고,
+              Variants로 상황에 따라 쉽게 바꿀 수 있게 했습니다.
+            </p>
+            <p>
+              주요 색은 Figma Libraries로 미리 정해 팀원들과 공유해, 누가 작업해도
+              <strong>같은 색과 스타일</strong>을 유지할 수 있었습니다.
+            </p>
+          </div>
+        </div>
+        <div class="pj-pair pj-pair--roles">
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/lumina/web/comp.webp"
+              width="2000"
+              height="917"
+              alt="기부처 카드, 댓글, 버튼, 상단·하단 바 컴포넌트"
+            />
+            <figcaption><strong>컴포넌트</strong>자주 쓰는 UI를 Variants로 관리</figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="../images/projects/lumina/web/color.webp"
+              width="1600"
+              height="734"
+              alt="pointBlue, mainColor, gray 등으로 정리한 Figma 컬러 라이브러리"
+            />
+            <figcaption><strong>Figma Libraries</strong>팀이 함께 쓰는 컬러 시스템</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== 캐릭터 · 로고 ===== -->
+      <section class="pj-band pj-band--brand">
+        <div class="pj-wrap">
+          <div class="pj-split">
+            <h2>"선한 영향력을 닮은 호랑이"</h2>
+            <div class="pj-text">
+              <p>
+                정의로움, 용기, 선한 영향력을 나타내는 <strong>호랑이</strong>를 캐릭터로 정했습니다.
+                표정이 바뀌는 캐릭터로 선한 행동에 대한 피드백을 눈으로 보여줘 동기를 더하고,
+                다른 서비스와 구분되는 루미나만의 얼굴을 만들었습니다.
+              </p>
+              <p>
+                로고는 AI가 선과 악을 판단한다는 핵심 가치를 담아, ‘u’와 ‘n’ 알파벳으로
+                <strong>선과 악의 양면</strong>을 표현했습니다.
+              </p>
+            </div>
+          </div>
+          <div class="lu-brand">
+            <figure>
+              <img
+                loading="lazy"
+                src="../images/projects/lumina/web/character.webp"
+                width="1201"
+                height="713"
+                alt="웃고, 화나고, 하트를 든 여러 표정의 흰 호랑이 캐릭터"
+              />
+              <figcaption><strong>캐릭터 디자인</strong>ChatGPT · Photoshop</figcaption>
+            </figure>
+            <div class="lu-logos">
+              <img
+                loading="lazy"
+                src="../images/projects/lumina/web/logo-before.webp"
+                width="736"
+                height="180"
+                alt="수정 전 필기체 Lumina 로고"
+              />
+              <span class="lu-arrow" aria-hidden="true">↓</span>
+              <img
+                loading="lazy"
+                src="../images/projects/lumina/web/logo-after.webp"
+                width="1182"
+                height="230"
+                alt="u와 n을 뒤집어 표현한 수정 후 Lumina 로고"
+              />
+              <p><strong>로고 디자인</strong>Figma · 수정 전 → 수정 후</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 사용자 경험 개선 ===== -->
+      <section class="pj-band pj-band--dark">
+        <div class="pj-wrap">
+          <div class="pj-split">
+            <h2>"이 화면에서 무엇이 궁금할까?"</h2>
+            <div class="pj-text">
+              <p>
+                화면마다 사용자가 찾고 싶은 정보가 무엇인지 먼저 생각하고, 그에 맞춰 더 쉽고
+                한눈에 보이는 화면으로 고쳤습니다.
+              </p>
+            </div>
+          </div>
+          <div class="lu-fix lu-mt">
+            <div class="pj-phones pj-phones--same">
+              <figure>
+                <img
+                  loading="lazy"
+                  src="../images/projects/lumina/web/reward-before.webp"
+                  width="539"
+                  height="1300"
+                  alt="같은 분홍·노랑 상자가 반복되는 수정 전 리워드 내역"
+                />
+                <figcaption>수정 전</figcaption>
+              </figure>
+              <figure>
+                <img
+                  class="pj-mockup"
+                  loading="lazy"
+                  src="../images/projects/lumina/web/reward-after.webp"
+                  width="617"
+                  height="1300"
+                  alt="날짜, 내용, 받은 코인이 정리된 수정 후 리워드 내역"
+                />
+                <figcaption>수정 후</figcaption>
+              </figure>
+            </div>
+            <div>
+              <h3>리워드 내역</h3>
+              <p>
+                기부를 마친 뒤 받은 리워드를 한눈에 볼 수 있는 화면입니다. 화이트 톤으로 통일하고,
+                정보의 중요도에 따라 <strong>글자 크기를 나눠</strong> 꼭 필요한 정보가 먼저 보이게
+                했습니다.
+              </p>
+              <p>
+                받은 포인트는 코인 아이콘으로 바로 알 수 있게 하고, 날짜와 게시글 내용을 더해
+                어떤 행동으로 받았는지 알 수 있게 했습니다.
+              </p>
+            </div>
+          </div>
+          <div class="lu-fix">
+            <div class="pj-phones pj-phones--same">
+              <figure>
+                <img
+                  loading="lazy"
+                  src="../images/projects/lumina/web/ranking-before.webp"
+                  width="587"
+                  height="1300"
+                  alt="같은 모양의 목록만 반복되는 수정 전 랭킹 화면"
+                />
+                <figcaption>수정 전</figcaption>
+              </figure>
+              <figure>
+                <img
+                  class="pj-mockup"
+                  loading="lazy"
+                  src="../images/projects/lumina/web/ranking-after.webp"
+                  width="616"
+                  height="1300"
+                  alt="Top 3, 나의 순위와 상위 퍼센트, Top 10이 보이는 수정 후 랭킹 화면"
+                />
+                <figcaption>수정 후</figcaption>
+              </figure>
+            </div>
+            <div>
+              <h3>랭킹</h3>
+              <p>
+                랭킹 화면에서 가장 궁금한 건 ‘누가 1등이고, 나는 몇 등인가’라고 생각했습니다.
+                위에는 Top 3를, 그 아래에는 <strong>나의 순위</strong>를 두었습니다.
+              </p>
+              <p>
+                순위 숫자뿐 아니라 상위 몇 퍼센트인지도 보여줘 동기를 주고, 캐릭터와 메인 색을
+                살려 루미나다운 친근한 화면으로 만들었습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 기부처 ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"찾고, 고르고, 기부하기까지"</h2>
+          <div class="pj-text">
+            <p>
+              기부처를 검색하고, 자세히 보고, 관심 기부처로 등록해 포인트로 기부까지 할 수 있는
+              화면을 만들었습니다. 기부처 목록은 <strong>가로로 넘겨 보는</strong> 구조로 부담 없이
+              둘러볼 수 있게 했습니다.
+            </p>
+            <p>
+              보여줄 목록이 없을 때는 캐릭터와 함께 구독을 권하는 문구를 보여줘, 자연스럽게
+              관심 기부처를 추가하거나 기부로 이어지게 했습니다.
+            </p>
+          </div>
+        </div>
+        <div class="lu-steps lu-steps--same">
+          <figure>
+            <img
+              class="pj-mockup"
+              loading="lazy"
+              src="../images/projects/lumina/web/donation-search.webp"
+              width="542"
+              height="1154"
+              alt="기부처 이름으로 검색하는 화면"
+            />
+            <figcaption><span>1</span>검색</figcaption>
+          </figure>
+          <figure>
+            <img
+              class="pj-mockup"
+              loading="lazy"
+              src="../images/projects/lumina/web/donation-recommendation.webp"
+              width="568"
+              height="1154"
+              alt="AI가 관심사에 맞춰 기부처를 추천하는 화면"
+            />
+            <figcaption><span>2</span>AI 추천 기부처</figcaption>
+          </figure>
+          <figure>
+            <img
+              class="pj-mockup"
+              loading="lazy"
+              src="../images/projects/lumina/web/donation-like.webp"
+              width="556"
+              height="1154"
+              alt="관심 기부처가 없을 때 캐릭터와 구독을 권하는 화면"
+            />
+            <figcaption><span>3</span>관심 기부처가 없을 때</figcaption>
+          </figure>
+          <figure>
+            <img
+              class="pj-mockup"
+              loading="lazy"
+              src="../images/projects/lumina/web/donation-information.webp"
+              width="612"
+              height="1300"
+              alt="기부처의 총 기부 금액과 내 기부 기록을 보여주는 상세 화면"
+            />
+            <figcaption><span>4</span>기부처 상세</figcaption>
+          </figure>
+          <figure>
+            <img
+              class="pj-mockup"
+              loading="lazy"
+              src="../images/projects/lumina/web/donation-howmuch.webp"
+              width="619"
+              height="1300"
+              alt="기부할 포인트를 입력하는 화면"
+            />
+            <figcaption><span>5</span>포인트로 기부</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== 마이페이지 ===== -->
+      <section class="pj-wrap pj-section">
+        <div class="pj-split">
+          <h2>"나의 선행도, 캐릭터가 알려줘요"</h2>
+          <div class="pj-text">
+            <p>마이페이지에서는 프로필 조회와 수정, 팔로우 · 팔로잉을 할 수 있습니다.</p>
+            <p>
+              선행 지수는 <strong>양쪽으로 뻗는 막대그래프</strong>로 보여줍니다. 점수가
+              플러스면 웃는 캐릭터와 보라색 응원 문구를, 마이너스면 화난 캐릭터와 분홍색 문구를
+              보여줘 친근하게 피드백했습니다.
+            </p>
+          </div>
+        </div>
+        <div class="lu-steps lu-steps--4">
+          <figure>
+            <img
+              class="pj-mockup"
+              loading="lazy"
+              src="../images/projects/lumina/web/good-profile.webp"
+              width="615"
+              height="1300"
+              alt="선행도 100점과 웃는 캐릭터, 보라색 응원 문구가 보이는 프로필"
+            />
+            <figcaption>선행도 플러스</figcaption>
+          </figure>
+          <figure>
+            <img
+              class="pj-mockup"
+              loading="lazy"
+              src="../images/projects/lumina/web/bad-profile.webp"
+              width="618"
+              height="1300"
+              alt="선행도 -29점과 화난 캐릭터, 분홍색 문구가 보이는 프로필"
+            />
+            <figcaption>선행도 마이너스</figcaption>
+          </figure>
+          <figure>
+            <img
+              class="pj-mockup"
+              loading="lazy"
+              src="../images/projects/lumina/web/profile-edit.webp"
+              width="618"
+              height="1300"
+              alt="닉네임과 상태 메시지를 바꾸는 프로필 수정 화면"
+            />
+            <figcaption>프로필 수정</figcaption>
+          </figure>
+          <figure>
+            <img
+              class="pj-mockup"
+              loading="lazy"
+              src="../images/projects/lumina/web/profile-follow.webp"
+              width="618"
+              height="1300"
+              alt="팔로워와 팔로잉 목록 화면"
+            />
+            <figcaption>팔로우 · 팔로잉</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== 회고 ===== -->
+      <section class="pj-band pj-band--dark">
+        <div class="pj-wrap">
+          <div class="pj-split">
+            <h2>"개발도, 디자인도 함께 자란 프로젝트"</h2>
+          </div>
+          <ul class="pj-roles pj-steps">
+            <li>
+              <span>01</span>
+              <strong>더 깔끔한 구조로</strong>
+              <p>
+                두 번째로 쓰는 React로, 폴더 구조와 컴포넌트 나누는 기준을 팀원들과 꾸준히
+                논의하며 고치기 쉽고 늘리기 쉬운 구조를 만들었습니다.
+              </p>
+            </li>
+            <li>
+              <span>02</span>
+              <strong>실제 업무처럼</strong>
+              <p>
+                LK브라더스의 명세서를 바탕으로 진행한 기업연계 프로젝트로, 실제 업무 환경과
+                과정을 경험했습니다.
+              </p>
+            </li>
+            <li>
+              <span>03</span>
+              <strong>개발과 디자인 모두</strong>
+              <p>
+                Tailwind로 여러 화면 크기에 맞는 화면을 만들고, 로고 · 캐릭터 · 앱 디자인 ·
+                발표 자료까지 맡으며 디자인 경험도 넓혔습니다.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pj-wrap pj-foot">
+      <a href="../index.html#project-lumina">프로젝트 목록으로 돌아가기</a>
+    </footer>
+    <script src="../js/project.js?v=d8a786e6"></script>
+  </body>
+</html>

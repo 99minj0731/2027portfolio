@@ -69,14 +69,17 @@
         margin-top: 10px;
         font-size: 16px;
       }
+      /* 설문 그래프 3장: 너비는 비율대로, 높이는 똑같이 */
       .lm-charts {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        display: flex;
         gap: 16px;
         margin-top: clamp(32px, 4vw, 48px);
       }
       .lm-charts img {
-        width: 100%;
+        flex: var(--r) 1 0;
+        min-width: 0;
+        width: 0;
+        height: auto;
         border-radius: 10px;
       }
       /* 아이콘 설명 */
@@ -143,12 +146,22 @@
           scroll-snap-align: start;
         }
         .lm-nums,
-        .lm-charts,
         .lm-assets {
           grid-template-columns: 1fr;
         }
         .pj-phones--same {
           --phone-h: 420px;
+        }
+        .lm-charts {
+          overflow-x: auto;
+          padding-bottom: 8px;
+          scroll-snap-type: x mandatory;
+        }
+        .lm-charts img {
+          flex: none;
+          width: auto;
+          height: 160px;
+          scroll-snap-align: start;
         }
       }
     </style>
@@ -301,6 +314,7 @@
             <img
               loading="lazy"
               src="../images/projects/remipa/web/mvp-result-1.webp"
+              style="--r: 1.9734"
               width="594"
               height="301"
               alt="나를 이해하는 데 도움이 되었는지에 대한 응답 그래프"
@@ -308,6 +322,7 @@
             <img
               loading="lazy"
               src="../images/projects/remipa/web/mvp-result-2.webp"
+              style="--r: 2.0997"
               width="632"
               height="301"
               alt="전체 만족도 응답 그래프"
@@ -315,6 +330,7 @@
             <img
               loading="lazy"
               src="../images/projects/remipa/web/mvp-result-3.webp"
+              style="--r: 1.8472"
               width="556"
               height="301"
               alt="다시 참여할 의향 응답 그래프"
@@ -509,11 +525,14 @@
       <!-- ===== 리포트 ===== -->
       <section class="pj-wrap pj-section">
         <div class="pj-split">
-          <h2>"쌓인 기록은 리포트로"</h2>
+          <h2>"쌓인 기록은 AI 리포트로"</h2>
           <div class="pj-text">
             <p>
-              미션을 할 때 남긴 시간, 몰입도, 날씨, 감정, 좋았던 점과 힘들었던 점을 리포트로
-              모아 보여줍니다. 나에게 잘 맞는 활동을 이유(Why)와 방법(How)으로 정리해, 기록이
+              미션을 할 때 남긴 시간, 몰입도, 날씨, 감정, 좋았던 점과 힘들었던 점을
+              <strong>AI가 분석해 리포트</strong>로 만들어 줍니다.
+            </p>
+            <p>
+              리포트는 나에게 잘 맞는 활동을 이유(Why)와 방법(How)으로 정리해, 쌓인 기록이
               나를 알아가는 데 쓰이도록 했습니다.
             </p>
           </div>

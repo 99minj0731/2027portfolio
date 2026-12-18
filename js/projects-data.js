@@ -146,7 +146,7 @@ const PROJECTS = [
     title: "Lumina",
     tags: ["uxui"],
     thumb: "images/projects/lumina/thumb.jpg",
-    url: "",
+    url: "projects/lumina.html",
   },
   {
     id: "app-redesign",
