@@ -69,7 +69,7 @@ const PROJECTS = [
   {
     id: "qr-event",
     group: "brand",
-    title: "지역별 오픈 현수막 · QR 이벤트 페이지",
+    title: "오픈 현수막 · QR 이벤트 페이지",
     tags: ["web", "brand"],
     thumb: "images/projects/qr-event/thumb.jpg",
     url: "projects/qr-event.html",
@@ -131,7 +131,7 @@ const PROJECTS = [
   {
     id: "remipa",
     group: "uxui",
-    title: "레미파 앱 기획부터 출시까지",
+    title: "레미파",
     tags: ["uxui"],
     thumb: "images/projects/remipa/thumb.jpg",
     url: "projects/remipa.html",
