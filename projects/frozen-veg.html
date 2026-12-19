@@ -27,6 +27,90 @@
       /* 밝은 배경이라 첫 화면 글자를 패키지의 초록색으로 */
       .pj-hero {
         color: #2c4a26;
+        position: relative;
+        overflow: hidden;
+      }
+      .pj-hero__inner {
+        position: relative;
+      }
+      /* 첫 화면 뒤에 흩날리는 야채 (--o 투명도, --r 기울기) */
+      .veg img {
+        position: absolute;
+        width: var(--w);
+        height: auto;
+        opacity: var(--o);
+        transform: rotate(var(--r, 0deg));
+      }
+      .veg-1 {
+        --w: clamp(150px, 17vw, 230px);
+        --o: 0.35;
+        --r: -18deg;
+        top: -5%;
+        left: 27%;
+      }
+      .veg-2 {
+        --w: clamp(90px, 10vw, 140px);
+        --o: 0.55;
+        --r: 20deg;
+        top: 25%;
+        left: 45%;
+      }
+      .veg-3 {
+        --w: clamp(130px, 15vw, 210px);
+        --o: 0.7;
+        --r: 12deg;
+        top: 58%;
+        left: 43%;
+      }
+      .veg-4 {
+        --w: clamp(120px, 14vw, 200px);
+        --o: 0.3;
+        --r: -24deg;
+        bottom: -6%;
+        left: -3%;
+      }
+      .veg-5 {
+        --w: clamp(130px, 15vw, 210px);
+        --o: 0.4;
+        --r: 28deg;
+        top: 4%;
+        right: -5%;
+      }
+      .veg-6 {
+        --w: clamp(90px, 10vw, 150px);
+        --o: 0.45;
+        --r: -14deg;
+        bottom: 5%;
+        left: 27%;
+      }
+      @media (max-width: 760px) {
+        .veg-1 {
+          top: -2%;
+          left: auto;
+          right: -8%;
+        }
+        .veg-2 {
+          top: 23%;
+          left: auto;
+          right: 6%;
+        }
+        .veg-3 {
+          top: 47%;
+          left: auto;
+          right: -10%;
+        }
+        .veg-4 {
+          bottom: -3%;
+          left: -10%;
+        }
+        .veg-5 {
+          display: none;
+        }
+        .veg-6 {
+          bottom: 1%;
+          left: auto;
+          right: 3%;
+        }
       }
     </style>
   </head>
@@ -50,6 +134,50 @@
     <main>
       <!-- ===== 첫 화면 ===== -->
       <section class="pj-hero">
+        <div class="veg" aria-hidden="true">
+          <img
+            class="veg-1"
+            src="../images/projects/frozen-veg/web/veg-broccoli-1.webp"
+            width="219"
+            height="220"
+            alt=""
+          />
+          <img
+            class="veg-2"
+            src="../images/projects/frozen-veg/web/veg-carrot-1.webp"
+            width="200"
+            height="183"
+            alt=""
+          />
+          <img
+            class="veg-3"
+            src="../images/projects/frozen-veg/web/veg-cauliflower-1.webp"
+            width="210"
+            height="209"
+            alt=""
+          />
+          <img
+            class="veg-4"
+            src="../images/projects/frozen-veg/web/veg-carrot-2.webp"
+            width="191"
+            height="178"
+            alt=""
+          />
+          <img
+            class="veg-5"
+            src="../images/projects/frozen-veg/web/veg-cauliflower-2.webp"
+            width="214"
+            height="216"
+            alt=""
+          />
+          <img
+            class="veg-6"
+            src="../images/projects/frozen-veg/web/veg-broccoli-2.webp"
+            width="212"
+            height="213"
+            alt=""
+          />
+        </div>
         <div class="pj-hero__inner">
           <div class="pj-hero__text">
             <p class="pj-hero__client">신선함을 그대로 담은</p>
@@ -74,7 +202,7 @@
         <dl class="pj-facts">
           <div>
             <dt>기간</dt>
-            <dd>2026.08 (1일)</dd>
+            <dd>2026.08 <br />제작기간 1일</dd>
           </div>
           <div>
             <dt>사용 툴</dt>
@@ -102,7 +230,7 @@
             </p>
             <p>
               냉동야채 하면 떠오르는 투명한 봉투나 채소가 가득 모인 사진에서
-              벗어나,<br />
+              벗어나<br />
               당근과 콜리플라워, 브로콜리를 하나하나의 주인공으로 보여주고자
               했습니다.
             </p>
@@ -145,7 +273,7 @@
             <p>
               뒷면에는 제품 정보만 담지 않고, 영칼로리포케 도시락 위로 채소가
               떨어지는 장면을 연출했습니다.<br />
-              패키지 속 채소가 어떤 메뉴에 쓰이는지 자연스럽게 떠올릴 수
+              패키지 속 채소가 어떤 메뉴에 사용되는지 자연스럽게 떠올릴 수
               있습니다.
             </p>
           </div>
@@ -180,10 +308,9 @@
           <h2>"야채 한 조각"</h2>
           <div class="pj-text">
             <p>
-              원하는 모양을 고를 수 있도록 야채를 한 조각씩 AI로
-              제작했습니다.<br />
-              그 중 어울리는 이미지를 골라 쌓고, 포토샵으로 합성하고 색감을
-              보정하여 완성했습니다.
+              야채를 한 조각씩 AI로 제작했습니다.<br />
+              그 중 어울리는 이미지를 골라 포토샵으로 합성하고 색감을 보정하여
+              완성했습니다.
             </p>
           </div>
         </div>
