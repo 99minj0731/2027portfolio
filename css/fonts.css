@@ -1,64 +1,30 @@
-/* 페이퍼로지 (fonts 폴더). 페이지에서 실제로 쓰는 굵기만 내려받아요. */
-@font-face {
-  font-family: "Paperlogy";
-  font-weight: 100;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/Paperlogy-1Thin.ttf") format("truetype");
-}
-@font-face {
-  font-family: "Paperlogy";
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/Paperlogy-2ExtraLight.ttf") format("truetype");
-}
-@font-face {
-  font-family: "Paperlogy";
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/Paperlogy-3Light.ttf") format("truetype");
-}
+/* 페이퍼로지 (fonts 폴더). 프로젝트 상세 페이지에서 쓰는 굵기 4개만 등록.
+   다른 굵기가 필요하면 같은 이름의 TTF를 WOFF2로 변환해 추가하세요. */
 @font-face {
   font-family: "Paperlogy";
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("../fonts/Paperlogy-4Regular.ttf") format("truetype");
+  src: url("../fonts/Paperlogy-4Regular.woff2") format("woff2");
 }
 @font-face {
   font-family: "Paperlogy";
   font-weight: 500;
   font-style: normal;
   font-display: swap;
-  src: url("../fonts/Paperlogy-5Medium.ttf") format("truetype");
-}
-@font-face {
-  font-family: "Paperlogy";
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/Paperlogy-6SemiBold.ttf") format("truetype");
+  src: url("../fonts/Paperlogy-5Medium.woff2") format("woff2");
 }
 @font-face {
   font-family: "Paperlogy";
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  src: url("../fonts/Paperlogy-7Bold.ttf") format("truetype");
+  src: url("../fonts/Paperlogy-7Bold.woff2") format("woff2");
 }
 @font-face {
   font-family: "Paperlogy";
   font-weight: 800;
   font-style: normal;
   font-display: swap;
-  src: url("../fonts/Paperlogy-8ExtraBold.ttf") format("truetype");
-}
-@font-face {
-  font-family: "Paperlogy";
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/Paperlogy-9Black.ttf") format("truetype");
+  src: url("../fonts/Paperlogy-8ExtraBold.woff2") format("woff2");
 }
