@@ -421,7 +421,7 @@ a {
   }
 }
 
-/* ---------- 스크롤 안내 (마우스 모양) ----------
+/* ---------- 스크롤 안내 (화살표 3개) ----------
    레고가 펑! 한 뒤 나타나고, 스크롤을 시작하면 사라짐 (js/hero.js) */
 .scroll-cue {
   position: absolute;
@@ -433,9 +433,8 @@ a {
   padding: 8px 0;
   border: 0;
   background: none;
-  --cue: #b3aefa; /* 마우스·화살표 색 */
-  --cue-line: 4px; /* 마우스 테두리와 화살표 선 두께 (똑같이) */
-  --cue-glow: 140, 132, 250; /* 빛 색 (R, G, B) */
+  --cue: #6f5cf2; /* 화살표 색 */
+  --cue-line: 5px; /* 화살표 선 두께 */
   color: var(--cue);
   cursor: pointer;
 }
@@ -447,7 +446,7 @@ a {
 .scroll-cue__in {
   display: grid;
   justify-items: center;
-  gap: 20px;
+  gap: 10px; /* 화살표 사이 간격 */
   opacity: 0;
   transform: translateY(12px);
   transition:
@@ -455,68 +454,37 @@ a {
     transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .scroll-cue.is-on .scroll-cue__in {
-  opacity: 0.8; /* 전체 투명도 (1 = 불투명) */
+  opacity: 1; /* 전체 투명도 (1 = 불투명) */
   transform: none;
   transition-delay: 1s;
 }
-.scroll-cue__mouse {
-  position: relative;
-  width: 64px;
-  height: 104px;
-  border: var(--cue-line) solid currentColor;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.6);
-  /* 테두리 바깥으로 사방에 고르게 퍼지는 빛 */
-  box-shadow:
-    0 0 12px rgba(var(--cue-glow), 0.65),
-    0 0 32px rgba(var(--cue-glow), 0.55),
-    0 0 64px rgba(var(--cue-glow), 0.45);
-}
-/* 마우스 휠: 아래로 굴러가며 사라짐 */
-.scroll-cue__wheel {
-  position: absolute;
-  left: 50%;
-  top: 18px;
-  width: 8px;
-  height: 20px;
-  margin-left: -4px;
-  border-radius: 999px;
-  background: currentColor;
-  animation: cueWheel 1.8s ease-in-out infinite;
-}
+/* 위에서 아래로 차례대로 진해지며 흘러내림 */
 .scroll-cue__arrow {
   display: block;
   overflow: visible;
+  opacity: 0.25;
   animation: cueArrow 1.8s ease-in-out infinite;
+}
+.scroll-cue__arrow:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.scroll-cue__arrow:nth-child(3) {
+  animation-delay: 0.4s;
 }
 .scroll-cue__arrow path {
   stroke-width: var(--cue-line);
   vector-effect: non-scaling-stroke; /* 화살표 크기를 바꿔도 선 두께 유지 */
 }
-@keyframes cueWheel {
-  0% {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  25% {
-    opacity: 1;
-    transform: none;
-  }
-  75%,
-  100% {
-    opacity: 0;
-    transform: translateY(36px);
-  }
-}
 @keyframes cueArrow {
   0%,
+  80%,
   100% {
-    opacity: 0.6;
+    opacity: 0.25;
     transform: none;
   }
-  55% {
+  35% {
     opacity: 1;
-    transform: translateY(10px);
+    transform: translateY(6px);
   }
 }
 
@@ -1708,7 +1676,6 @@ body.sb-collapsed .sb__bottom {
   }
   .lego-main__brick,
   .lego-piece__float,
-  .scroll-cue__wheel,
   .scroll-cue__arrow,
   .hero__title {
     animation: none !important;
