@@ -36,7 +36,7 @@
 
   /* ---------- 아이템 생성 (폴라로이드) ----------
      <figure class="about__item polaroid">
-       <div class="polaroid__photo"><img></div>
+       <div class="polaroid__photo"><img><img class="polaroid__sketch"></div>
        <figcaption class="polaroid__label">photo 글</figcaption>
      </figure> */
   const items = images.map((src, i) => {
@@ -55,6 +55,18 @@
     img.addEventListener("error", () => fig.classList.add("is-missing"));
     img.src = src;
     photo.appendChild(img);
+
+    // 기본으로 보이는 스케치: images/about/02.jpg → images/about/sketch/02.webp
+    // 사진이 가운데에 오면 사라지며 아래의 원본 사진이 보임 (css/style.css .polaroid__sketch)
+    const sketch = document.createElement("img");
+    sketch.className = "polaroid__sketch";
+    sketch.alt = "";
+    sketch.decoding = "async";
+    sketch.loading = img.loading;
+    sketch.draggable = false;
+    sketch.addEventListener("error", () => sketch.remove()); // 스케치가 없으면 원본만 표시
+    sketch.src = src.replace(/([^/]+)\.[^.]+$/, "sketch/$1.webp");
+    photo.appendChild(sketch);
 
     // 폴라로이드 아래 흰 여백: 이 사진에 해당하는 항목의 photo (about-data.js)
     const label = document.createElement("figcaption");
@@ -118,8 +130,12 @@
     const offset = stageW / 2 - cx;
     const half = stageW / 2;
 
+    const center = Math.round(a);
+
     for (let i = 0; i < N; i++) {
       const el = items[i].el;
+      // 가운데 사진만 스케치 → 원본 사진: css/style.css 의 .polaroid__sketch 에서 처리
+      el.classList.toggle("is-center", i === center);
       const xL = lefts[i] + offset;
       const w = widths[i];
       const h = heights[i];
@@ -132,8 +148,6 @@
       const dc = Math.min(1, Math.abs(xL + w / 2 - half) / half);
       const fe = Math.max(0, (dc - FADE_FLAT) / (1 - FADE_FLAT));
       el.style.opacity = (1 - (1 - EDGE_OPACITY) * Math.pow(fe, 1.6)).toFixed(3);
-
-      // 흑백 → 마우스 올리면 컬러: css/style.css 의 .about__item img 에서 처리
 
       el.style.visibility = "visible";
       el.style.width = `${w}px`;
